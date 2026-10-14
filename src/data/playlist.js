@@ -7,7 +7,7 @@
 
 const BASE = import.meta.env.BASE_URL;
 
-export const spotifyPlaylistUrl = "";
+export const spotifyPlaylistUrl = "https://open.spotify.com/playlist/4kEo4XDW3tR7AOqScGoLMK?si=XB-naxIfQA2KD9fl7sY7UA";
 
 export const playlist = [
   {

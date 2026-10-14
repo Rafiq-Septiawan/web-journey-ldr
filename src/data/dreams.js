@@ -1,39 +1,28 @@
 export const dreamsData = [
   {
-    category: "Jangka Pendek",
-    icon: "📸",
-    title: "Dokumentasi Scrapbook Fisik",
-    description: "Mencetak semua momen perjalanan dan menyusunnya dalam cetakan fisik lengkap dengan arsip tiket dan catatan perjalanan."
+    title: "Bisa Bertemu Langsung",
+    description: "Akhirnya bertemu secara langsung, di mana pun dan kapan pun kesempatan itu datang."
   },
   {
-    category: "Jangka Pendek",
-    icon: "🍳",
-    title: "Kelas Kuliner & Pengalaman Bersama",
-    description: "Menghabiskan waktu perjumpaan dengan mengikuti aktivitas produktif dan mencoba pengalaman baru bersama."
+    title: "Melakukan Banyak Hal Bersama",
+    description: "Makan bareng, jalan, ngobrol, dan menikmati hal-hal sederhana yang selama ini cuma bisa dibayangkan."
   },
   {
-    category: "Jangka Menengah",
-    icon: "🏖️",
-    title: "Eksplorasi Destinasi Perjalanan",
-    description: "Mengunjungi berbagai destinasi impian di tanah air maupun luar negeri saat momen liburan bersama."
+    title: "Saling Memperlakukan",
+    description: "Merasakan bagaimana rasanya saling mentraktir, memberi perhatian, dan melakukan hal-hal kecil untuk satu sama lain."
   },
   {
-    category: "Jangka Menengah",
-    icon: "🐈",
-    title: "Persiapan Ruang Bersama",
-    description: "Merencanakan kebutuhan ruang tinggal bersama dan hal-hal pendukung kenyamanan masa depan."
+    title: "Menuju Pernikahan",
+    description: "Kalau perjalanan ini terus membawa kami ke arah yang sama, semoga suatu hari bisa sampai pada pernikahan."
   },
   {
-    category: "Jangka Panjang",
-    icon: "✈️",
-    title: "Menyatukan Dua Lokasi (Puncak LDR)",
-    description: "Target utama untuk tidak lagi terpisah jarak, menetap di satu wilayah yang sama secara permanen."
+    title: "Rumah di Bandung",
+    description: "Punya rumah di Bandung yang menjadi tempat pulang dan memulai kehidupan bersama."
   },
   {
-    category: "Jangka Panjang",
-    icon: "🏡",
-    title: "Membangun Tempat Tinggal Permanen",
-    description: "Mewujudkan rumah impian yang nyaman dengan fasilitas yang dirancang bersama untuk masa depan."
+    title: "Keluarga Impian",
+    description: "Memiliki keluarga kecil dengan lima anak (empat laki-laki dan satu perempuan) di rumah yang kami bangun bersama."
   }
 ];
+
 

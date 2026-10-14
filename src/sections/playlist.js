@@ -11,12 +11,15 @@ let progressInterval = null;
 // ─────────────────────────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────────────────────────
-function formatTime(seconds) {
+function formatDuration(seconds) {
   if (isNaN(seconds) || seconds < 0 || seconds === Infinity) return '--:--';
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
+  const totalSeconds = Math.floor(seconds);
+  const m = Math.floor(totalSeconds / 60);
+  const s = Math.floor(totalSeconds % 60);
   return `${m}:${s < 10 ? '0' : ''}${s}`;
 }
+
+const formatTime = formatDuration;
 
 function pad(n) {
   return String(n).padStart(2, '0');
@@ -251,7 +254,7 @@ function updateSpotifyButton() {
       spotifyBtn.href = url;
       spotifyBtn.target = "_blank";
       spotifyBtn.rel = "noopener noreferrer";
-      spotifyBtn.title = "Dengarkan di Spotify";
+      spotifyBtn.title = "Dengarkan Playlist Kita";
     } else {
       spotifyBtn.href = "javascript:void(0);";
       spotifyBtn.removeAttribute("target");
@@ -430,6 +433,65 @@ function bindDetailControls() {
 }
 
 // ─────────────────────────────────────────────────────────────
+// Preload metadata duration for all tracks
+// ─────────────────────────────────────────────────────────────
+function preloadTrackDurations() {
+  playlist.forEach((song, index) => {
+    if (song.duration && song.duration !== '--:--') {
+      const trackDurEl = document.querySelector(`#mj-track-${index} .mj-track-duration`);
+      if (trackDurEl) trackDurEl.textContent = song.duration;
+      if (index === currentTrackIndex) {
+        const playerDurEl = document.getElementById('mj-player-duration');
+        if (playerDurEl) playerDurEl.textContent = song.duration;
+      }
+      return;
+    }
+
+    if (!song.audio) return;
+
+    const tempAudio = new Audio();
+    tempAudio.preload = 'metadata';
+
+    const cleanup = () => {
+      tempAudio.removeEventListener('loadedmetadata', onLoaded);
+      tempAudio.removeEventListener('error', onError);
+      try {
+        tempAudio.src = '';
+      } catch (e) {
+        // ignore
+      }
+    };
+
+    const onLoaded = () => {
+      if (tempAudio.duration && !isNaN(tempAudio.duration) && tempAudio.duration > 0) {
+        const formatted = formatDuration(tempAudio.duration);
+        song.duration = formatted;
+
+        const trackDurEl = document.querySelector(`#mj-track-${index} .mj-track-duration`);
+        if (trackDurEl) trackDurEl.textContent = formatted;
+
+        if (index === currentTrackIndex) {
+          const playerDurEl = document.getElementById('mj-player-duration');
+          if (playerDurEl) playerDurEl.textContent = formatted;
+        }
+      }
+      cleanup();
+    };
+
+    const onError = () => {
+      song.duration = '--:--';
+      const trackDurEl = document.querySelector(`#mj-track-${index} .mj-track-duration`);
+      if (trackDurEl) trackDurEl.textContent = '--:--';
+      cleanup();
+    };
+
+    tempAudio.addEventListener('loadedmetadata', onLoaded);
+    tempAudio.addEventListener('error', onError);
+    tempAudio.src = song.audio;
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
 // Main init
 // ─────────────────────────────────────────────────────────────
 export function initPlaylist(containerId) {
@@ -453,15 +515,6 @@ export function initPlaylist(containerId) {
         <div class="section-badge mj-badge">🎵 MUSIK PERJALANAN</div>
         <h2 class="section-title mj-title">Musik Perjalanan</h2>
         <p class="section-subtitle mj-subtitle">Lagu yang menemani setiap momen perjalanan kami.</p>
-
-        <div class="mj-quote-card">
-          <div class="mj-quote-mark">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-            </svg>
-          </div>
-          <p class="mj-quote-text">Setiap lagu punya cerita, dan setiap cerita selalu mengingatkan kami pada satu momen yang berharga.</p>
-        </div>
       </div>
 
       <!-- MAIN LAYOUT -->
@@ -487,7 +540,7 @@ export function initPlaylist(containerId) {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 0 1-.857.208c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 1 1-.277-1.215c3.809-.87 7.077-.496 9.712 1.115.293.18.387.563.207.856zm1.223-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.13-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.521-1.069 9.372-.862 13.066 1.331a.937.937 0 0 1-1.006 1.619z"/>
                 </svg>
-                Dengarkan di Spotify ↗
+                Dengarkan Playlist Kita ↗
               </a>
 
               <div class="mj-footer-poetry">
@@ -541,4 +594,6 @@ export function initPlaylist(containerId) {
   // Bind detail controls for initial render
   bindDetailControls();
   updateTrackListState();
+  preloadTrackDurations();
 }
+

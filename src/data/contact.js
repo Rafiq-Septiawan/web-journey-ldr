@@ -1,6 +1,6 @@
 export const contactData = {
-  title: "Hubungi Kami",
-  subtitle: "Untuk informasi atau komunikasi lebih lanjut mengenai Trove.",
+  title: "Punya Saran untuk Trove?",
+  subtitle: "Bagikan ide, saran, atau masukanmu untuk membantu Trove berkembang ke depannya.",
   info: [
     {
       label: "Email Resmi",

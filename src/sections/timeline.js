@@ -4,24 +4,22 @@ export function initTimeline(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  container.className = 'fade-up';
-
   const milestoneRowsHtml = timelineData
     .map((item, index) => {
       const milestoneNum = (index + 1).toString().padStart(2, '0');
+      const alignClass = index % 2 === 0 ? 'timeline-item-left' : 'timeline-item-right';
+
       return `
-        <div class="milestone-row">
-          <div class="milestone-marker">${milestoneNum}</div>
-          <div class="milestone-card">
-            <div class="milestone-card-glow"></div>
-            <div class="milestone-header">
-              <div class="milestone-badge">
-                <span class="milestone-badge-dot"></span>
-                <span class="milestone-date-text">${item.date}</span>
-              </div>
+        <div class="timeline-item ${alignClass} fade-up">
+          <div class="timeline-node">
+            <span class="timeline-node-badge">${milestoneNum}</span>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-card-header">
+              <span class="timeline-card-date">${item.date}</span>
             </div>
-            <h3 class="milestone-title">${item.title}</h3>
-            <p class="milestone-desc">${item.description}</p>
+            <h3 class="timeline-card-title">${item.title}</h3>
+            <p class="timeline-card-desc">${item.description}</p>
           </div>
         </div>
       `;
@@ -29,17 +27,18 @@ export function initTimeline(containerId) {
     .join('');
 
   container.innerHTML = `
-    <div class="container">
-      <div class="section-header">
-        <div class="section-badge">REKAMAN KRONOLOGIS</div>
-        <h2 class="section-title">Linimasa Perjalanan</h2>
-        <p class="section-subtitle">Catatan kecil dari awal perkenalan hingga cerita yang masih berjalan.</p>
+    <div class="timeline-container">
+      <div class="timeline-header fade-up">
+        <h2 class="timeline-title">Linimasa Perjalanan</h2>
+        <p class="timeline-subtitle">Catatan kecil dari awal perkenalan hingga cerita yang masih berjalan.</p>
       </div>
 
-      <div class="timeline-editorial">
+      <div class="timeline-track">
+        <div class="timeline-track-line"></div>
         ${milestoneRowsHtml}
       </div>
     </div>
   `;
 }
+
 

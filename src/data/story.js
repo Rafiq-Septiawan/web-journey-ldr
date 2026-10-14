@@ -26,7 +26,7 @@ export const storyData = {
   ],
 
   heroImage: {
-    url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+    url: "images/vc.png",
     caption: "Cerita ini masih terus berjalan...",
     subcaption: "Dua kota, satu cerita, dan masih banyak halaman yang belum ditulis."
   },

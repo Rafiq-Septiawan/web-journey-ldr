@@ -4,12 +4,13 @@ let isMuted = false;
 let journeyStarted = false;
 let isExpanded = false;
 
-const BASE = import.meta.env.BASE_URL;
+const BASE = import.meta.env.BASE_URL || '/';
+const cleanBase = BASE.endsWith('/') ? BASE : BASE + '/';
 const BG_SONG = {
   id: 'bg',
   title: "Bermuara",
   artist: "Rizky Febian ft Mahalini",
-  audioUrl: `${BASE}music/Bermuara.mp3`,
+  audioUrl: `${cleanBase}music/01-bermuara.mp3`,
 };
 
 let containerEl = null;
@@ -69,6 +70,13 @@ export function playBackgroundMusic() {
       console.warn("Playback waiting for user interaction.", err);
       notifyListeners();
     });
+}
+
+export function pauseBackgroundMusic() {
+  if (bgAudio && !bgAudio.paused) {
+    bgAudio.pause();
+    notifyListeners();
+  }
 }
 
 export function toggleGlobalPlay() {

@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   // Harus sesuai nama repository GitHub untuk GitHub Pages
-  base: '/web-journey-ldr/',
+  base: '/',
 
   build: {
     outDir: 'dist',

@@ -19,6 +19,12 @@ export function initStory(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const cleanBase = baseUrl.endsWith('/') ? baseUrl : baseUrl + '/';
+  const heroImgSrc = storyData.heroImage.url.startsWith('http') || storyData.heroImage.url.startsWith('/')
+    ? storyData.heroImage.url
+    : `${cleanBase}${storyData.heroImage.url}`;
+
   container.className = 'fade-up';
 
   /* ── Chapters ── */
@@ -94,7 +100,7 @@ export function initStory(containerId) {
           <!-- Hero image -->
           <div class="sj-img-wrap">
             <img
-              src="${storyData.heroImage.url}"
+              src="${heroImgSrc}"
               alt="LDR Journey Visual"
               class="sj-img"
               loading="lazy"

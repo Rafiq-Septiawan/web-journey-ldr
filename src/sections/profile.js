@@ -4,6 +4,14 @@ export function initProfile(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const cleanBase = baseUrl.endsWith('/') ? baseUrl : baseUrl + '/';
+  const getAvatarUrl = (path) => {
+    if (!path) return '';
+    if (path.startsWith('http') || path.startsWith('/')) return path;
+    return `${cleanBase}${path}`;
+  };
+
   container.className = 'fade-up';
 
   container.innerHTML = `
@@ -97,7 +105,7 @@ export function initProfile(containerId) {
           
           <div class="pf-profile-header">
             <div class="pf-avatar-wrap">
-              <img src="${profileData.profiles[0].avatar}" alt="${profileData.profiles[0].name}" class="pf-avatar" />
+              <img src="${getAvatarUrl(profileData.profiles[0].avatar)}" alt="${profileData.profiles[0].name}" class="pf-avatar" />
               <div class="pf-avatar-ring pf-avatar-ring--cyan"></div>
             </div>
             <div class="pf-profile-title-block">
@@ -132,7 +140,7 @@ export function initProfile(containerId) {
           
           <div class="pf-profile-header">
             <div class="pf-avatar-wrap">
-              <img src="${profileData.profiles[1].avatar}" alt="${profileData.profiles[1].name}" class="pf-avatar" />
+              <img src="${getAvatarUrl(profileData.profiles[1].avatar)}" alt="${profileData.profiles[1].name}" class="pf-avatar" />
               <div class="pf-avatar-ring pf-avatar-ring--pink"></div>
             </div>
             <div class="pf-profile-title-block">

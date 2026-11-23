@@ -4,6 +4,7 @@ import './styles/style.css';
 import { initNavbar } from './components/navbar.js';
 import { initLightbox } from './components/lightbox.js';
 import { initAudioController } from './components/audioController.js';
+import { initGlobalMap } from './components/globalMap.js';
 
 // Page Sections
 import { initOpening } from './sections/opening.js';
@@ -24,6 +25,9 @@ import { initAnimations } from './animations/index.js';
 import { initParallaxBg } from './animations/parallaxBg.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Global 100% Real Indonesia Map Background
+  initGlobalMap('global-map-bg');
+
   // 1. Interactive UI Components
   initNavbar();
   initLightbox();

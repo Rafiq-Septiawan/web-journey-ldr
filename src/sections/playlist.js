@@ -1,4 +1,5 @@
 import { playlist, spotifyPlaylistUrl } from '../data/playlist.js';
+import { pauseBackgroundMusic, addAudioListener } from '../components/audioController.js';
 
 // ─────────────────────────────────────────────────────────────
 // State
@@ -369,6 +370,9 @@ function playCurrentTrack() {
     });
   }
 
+  // Pause floating background music if active
+  pauseBackgroundMusic();
+
   currentAudio.play()
     .then(() => {
       isPlaying = true;
@@ -595,5 +599,15 @@ export function initPlaylist(containerId) {
   bindDetailControls();
   updateTrackListState();
   preloadTrackDurations();
+
+  // If floating background player plays, pause playlist audio
+  addAudioListener((state) => {
+    if (state.isPlaying && isPlaying) {
+      currentAudio?.pause();
+      isPlaying = false;
+      updateTrackListState();
+      updateMainPlayerUI();
+    }
+  });
 }
 

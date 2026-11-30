@@ -1,3 +1,5 @@
+import { toggleGlobalPlay, addAudioListener, isPlaying } from './audioController.js';
+
 export function initNavbar() {
   const header = document.createElement('header');
   header.className = 'navbar';
@@ -22,11 +24,17 @@ export function initNavbar() {
         <li><a href="#contact" class="nav-link">Kontak</a></li>
       </ul>
 
-      <button class="nav-hamburger" id="nav-hamburger" aria-label="Buka Menu Navigasi">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-mobile-actions">
+        <button class="mobile-music-toggle" id="mobile-music-toggle" aria-label="Putar / Jeda Musik" title="Putar / Jeda Musik">
+          <svg class="mmt-play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <svg class="mmt-pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Buka Menu Navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
 
     <!-- Glassmorphic Mobile Drawer Backdrop Overlay (Tap empty space to close) -->
@@ -93,10 +101,6 @@ export function initNavbar() {
           <span>Jelajahi Perjalanan</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
-        <div class="drawer-status-pill">
-          <span class="dsp-dot"></span>
-          <span class="dsp-text">TANGERANG ↔ PASAMAN BARAT</span>
-        </div>
       </div>
     </div>
   `;
@@ -108,6 +112,27 @@ export function initNavbar() {
   const backdrop = document.getElementById('mobile-backdrop');
   const closeBtn = document.getElementById('drawer-close-btn');
   const allNavLinks = document.querySelectorAll('.nav-link, .mobile-link');
+  const mobileMusicBtn = document.getElementById('mobile-music-toggle');
+
+  const syncMobileMusicBtn = (playing) => {
+    if (!mobileMusicBtn) return;
+    mobileMusicBtn.classList.toggle('playing', playing);
+    const playIcon = mobileMusicBtn.querySelector('.mmt-play-icon');
+    const pauseIcon = mobileMusicBtn.querySelector('.mmt-pause-icon');
+    if (playIcon && pauseIcon) {
+      playIcon.style.display = playing ? 'none' : 'block';
+      pauseIcon.style.display = playing ? 'block' : 'none';
+    }
+  };
+
+  if (mobileMusicBtn) {
+    mobileMusicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleGlobalPlay();
+    });
+    syncMobileMusicBtn(isPlaying());
+    addAudioListener((state) => syncMobileMusicBtn(state.isPlaying));
+  }
 
   const openDrawer = () => {
     hamburger.classList.add('active');

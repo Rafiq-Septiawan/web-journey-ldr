@@ -9,18 +9,18 @@ export function initContact(containerId) {
   container.innerHTML = `
     <div class="container">
       <div class="section-header">
-        <div class="section-badge">SALURAN MASUKAN</div>
-        <h2 class="section-title">${contactData.title}</h2>
-        <p class="section-subtitle">${contactData.subtitle}</p>
+        <div class="section-badge">CATATAN & DOA</div>
+        <h2 class="section-title">Tinggalkan Pesan Hangat untuk Kita</h2>
+        <p class="section-subtitle">Ada doa manis atau kesan yang ingin kamu sampaikan untuk perjalanan Rafiq & Dwi?</p>
       </div>
 
       <div class="feedback-layout">
 
         <!-- Left column: Info -->
         <div class="feedback-info">
-          <h3 class="feedback-headline">Setiap masukan<br>sangat berarti.</h3>
+          <h3 class="feedback-headline">Setiap doa & ucapan<br>sangat berarti.</h3>
           <p class="feedback-body">
-            Trove dibuat dengan banyak cerita dan rencana ke depannya. Masukan dari kamu akan sangat membantu untuk menjadikan Trove lebih baik, nyaman, dan bermakna.
+            Terima kasih sudah ikut melihat dan mendoakan perjalanan kami. Doa dan pesan baik dari kamu selalu membawa senyuman di antara Tangerang dan Pasaman Barat.
           </p>
 
           <div class="feedback-email-block">
@@ -41,27 +41,27 @@ export function initContact(containerId) {
         <div class="feedback-form-col">
           <form class="contact-form" id="contact-form">
             <div class="form-group">
-              <label for="contact-name">Nama</label>
-              <input type="text" id="contact-name" class="form-control" placeholder="Masukkan nama Anda" required />
+              <label for="contact-name">Nama Kamu</label>
+              <input type="text" id="contact-name" class="form-control" placeholder="Tuliskan namamu..." required />
             </div>
 
             <div class="form-group">
               <label for="contact-email">Email</label>
-              <input type="email" id="contact-email" class="form-control" placeholder="nama@domain.com" required />
+              <input type="email" id="contact-email" class="form-control" placeholder="nama@email.com" required />
             </div>
 
             <div class="form-group">
-              <label for="contact-message">Saran / Masukan</label>
-              <textarea id="contact-message" class="form-control" placeholder="Tulis saran, ide, atau masukanmu di sini..." required></textarea>
+              <label for="contact-message">Pesan & Doa Manis</label>
+              <textarea id="contact-message" class="form-control" placeholder="Tuliskan ucapan atau doa baikmu untuk Rafiq & Dwi..." required></textarea>
             </div>
 
             <div class="form-feedback" id="form-feedback">
-              ✓ Masukan berhasil dipersiapkan.
+              ✓ Terima kasih banyak atas doa dan pesan manisnya! ❤️
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
-              Kirim Masukan
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            <button type="submit" class="btn btn-primary btn-block contact-submit-btn">
+              <span>Kirim Pesan Hangat</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
             </button>
           </form>
         </div>
@@ -76,11 +76,13 @@ export function initContact(containerId) {
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      feedback.style.display = 'block';
-      form.reset();
-      setTimeout(() => {
-        feedback.style.display = 'none';
-      }, 5000);
+      if (feedback) {
+        feedback.style.display = 'block';
+        form.reset();
+        setTimeout(() => {
+          feedback.style.display = 'none';
+        }, 4000);
+      }
     });
   }
 }

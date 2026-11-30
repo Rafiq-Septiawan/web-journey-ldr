@@ -4,7 +4,7 @@ export const galleryData = [
     title: "Wisuda",
     description: "Salah satu pencapaian yang akhirnya berhasil dilewati setelah perjalanan panjang.",
     caption: "Wisuda — Salah satu pencapaian yang akhirnya berhasil dilewati setelah perjalanan panjang.",
-    src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    src: "./images/dokumentasi/pap pertama.jpg",
     type: "photo"
   },
   {

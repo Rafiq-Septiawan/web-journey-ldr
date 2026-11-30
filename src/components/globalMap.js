@@ -1,4 +1,4 @@
-import L from 'leaflet';
+﻿import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { FALLBACK_ROAD_ROUTE } from '../data/routeData.js';
 
@@ -99,32 +99,30 @@ export function initGlobalMap(containerId = 'global-map-bg') {
     maxBoundsViscosity: 0.7
   });
 
-  // 2. Tile Providers — 100% Free, NO API Key, NO Watermark
-  // Layer 1: Esri World Imagery (Clean, Vibrant Real Satellite with green forests & blue oceans without distracting foreign labels)
-  tileLayers.satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 18,
-    attribution: '&copy; Esri, Earthstar Geographics'
+  // 2. Tile Providers — Ultra-ringan & Estetis
+  // Layer 1: OpenStreetMap + CSS dark-invert (100% gratis, tanpa API key, tampilan malam elegan)
+  tileLayers.dark = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors',
+    className: 'osm-dark-tile'
   });
 
-  // Layer 2: OpenStreetMap Standard
+  // Layer 2: Google Satellite (Gratis, tanpa API key, resolusi tinggi)
+  tileLayers.satellite = L.tileLayer('https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+    maxZoom: 20,
+    subdomains: ['0', '1', '2', '3'],
+    attribution: '&copy; Google Maps'
+  });
+
+  // Layer 3: OpenStreetMap Standard
   tileLayers.street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; OpenStreetMap contributors'
   });
 
-  // Layer 3: Esri World Dark Gray Canvas
-  tileLayers.dark = L.layerGroup([
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16
-    }),
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16
-    })
-  ]);
-
-  // Default to Real Vibrant Satellite (Hijau Hutan & Biru Laut 100% Nyata)
-  tileLayers.satellite.addTo(mapInstance);
-  currentLayer = 'satellite';
+  // Default to CartoDB Dark Matter: Jauh lebih ringan, hemat kuota, dan bikin garis glow menyala elegan
+  tileLayers.dark.addTo(mapInstance);
+  currentLayer = 'dark';
 
   // 3. Initial Frame — Focused on Tangerang ↔ Pasaman Barat Route with real card awareness
   requestAnimationFrame(() => {
@@ -134,79 +132,9 @@ export function initGlobalMap(containerId = 'global-map-bg') {
     fitRouteBounds(false);
   }, 120);
 
-  // 4. Custom Compact & Elegant Avatar Marker: Dwi (Pasaman Barat)
-  const dwiIcon = L.divIcon({
-    className: 'custom-avatar-marker dwi-marker',
-    html: `
-      <div class="map-avatar-container pulse-pink" title="Dwi Mulya Sugih Rahayu — Pasaman Barat">
-        <div class="map-avatar-pulse"></div>
-        <div class="map-avatar-ring">
-          <img src="${dwiImg}" onerror="this.src='${cleanBase}images/dwi.jpg'" alt="Dwi" class="map-avatar-img"/>
-        </div>
-        <div class="map-marker-tag tag-pink">
-          <span class="tag-dot-indicator dot-pink"></span>
-          <span class="tag-name">Dwi</span>
-          <span class="tag-city">Pasaman</span>
-        </div>
-      </div>
-    `,
-    iconSize: [36, 36],
-    iconAnchor: [18, 18],
-    popupAnchor: [0, -22]
-  });
+  // 4. Static markers dihapus — moving avatars sudah representasikan lokasi masing-masing
 
-  const dwiMarker = L.marker(COORDS.dwi, { icon: dwiIcon }).addTo(mapInstance);
-  dwiMarker.bindPopup(`
-    <div class="map-popup-card popup-pink">
-      <div class="map-popup-header">
-        <img src="${dwiImg}" onerror="this.src='${cleanBase}images/dwi.jpg'" alt="Dwi" class="map-popup-avatar"/>
-        <div>
-          <h4 class="map-popup-name">Dwi Mulya Sugih Rahayu, S.E</h4>
-          <span class="map-popup-city">Pasaman Barat, Sumatera Barat</span>
-        </div>
-      </div>
-      <p class="map-popup-desc">"Senang bisa menjalani cerita ini bersama kamu."</p>
-      <div class="map-popup-badge">0.0505° N, 99.7888° E</div>
-    </div>
-  `, { className: 'custom-leaflet-popup' });
-
-  // 5. Custom Compact & Elegant Avatar Marker: Rafiq (Tangerang)
-  const rafiqIcon = L.divIcon({
-    className: 'custom-avatar-marker rafiq-marker',
-    html: `
-      <div class="map-avatar-container pulse-cyan" title="Rafiq Septiawan — Tangerang">
-        <div class="map-avatar-pulse"></div>
-        <div class="map-avatar-ring">
-          <img src="${rafiqImg}" onerror="this.src='${cleanBase}images/rs.jpg'" alt="Rafiq" class="map-avatar-img"/>
-        </div>
-        <div class="map-marker-tag tag-cyan">
-          <span class="tag-dot-indicator dot-cyan"></span>
-          <span class="tag-name">Rafiq</span>
-          <span class="tag-city">Tangerang</span>
-        </div>
-      </div>
-    `,
-    iconSize: [36, 36],
-    iconAnchor: [18, 18],
-    popupAnchor: [0, -22]
-  });
-
-  const rafiqMarker = L.marker(COORDS.rafiq, { icon: rafiqIcon }).addTo(mapInstance);
-  rafiqMarker.bindPopup(`
-    <div class="map-popup-card popup-cyan">
-      <div class="map-popup-header">
-        <img src="${rafiqImg}" onerror="this.src='${cleanBase}images/rs.jpg'" alt="Rafiq" class="map-popup-avatar"/>
-        <div>
-          <h4 class="map-popup-name">Rafiq Septiawan, S.Kom</h4>
-          <span class="map-popup-city">📍 Tangerang, Banten</span>
-        </div>
-      </div>
-      <p class="map-popup-desc">"Terima kasih sudah menjadi bagian penting dari cerita ini."</p>
-      <div class="map-popup-badge">-6.2213° S, 106.6773° E</div>
-    </div>
-  `, { className: 'custom-leaflet-popup' });
-
-  // 6. Real GPS Route Connection across Indonesia
+  // 5. Real GPS Route Connection across Indonesia
   // Glow background polyline
   L.polyline(FALLBACK_ROAD_ROUTE, {
     color: '#ec4899',
@@ -227,33 +155,157 @@ export function initGlobalMap(containerId = 'global-map-bg') {
     lineJoin: 'round'
   }).addTo(mapInstance);
 
-  // 7. Animated Traveling Heart Marker
-  const heartIcon = L.divIcon({
-    className: 'traveling-heart-marker',
-    html: `<div class="traveling-heart-inner">💖</div>`,
-    iconSize: [32, 32],
-    iconAnchor: [16, 16]
-  });
-  const heartMarker = L.marker(FALLBACK_ROAD_ROUTE[0], { icon: heartIcon }).addTo(mapInstance);
-
-  let routeIndex = 0;
-  let routeDirection = 1;
+  // 7. Interactive Rendezvous Journey: Rafiq & Dwi Saling Berjalan & Bertemu di Tengah
   const routeLen = FALLBACK_ROAD_ROUTE.length;
+  const midIndex = Math.floor(routeLen / 2);
+  const rendezvousCoords = FALLBACK_ROAD_ROUTE[midIndex];
+
+  // Moving Avatar: Rafiq (dari Tangerang menuju tengah)
+  const movingRafiqIcon = L.divIcon({
+    className: 'moving-avatar-marker',
+    html: `
+      <div class="moving-avatar moving-avatar-cyan" id="moving-rafiq-inner">
+        <div class="moving-avatar-pulse"></div>
+        <div class="moving-avatar-ring">
+          <img src="${rafiqImg}" onerror="this.src='${cleanBase}images/rs.jpg'" alt="Rafiq" class="moving-avatar-img"/>
+        </div>
+        <div class="moving-avatar-pill">
+          <span>Rafiq</span>
+        </div>
+      </div>
+    `,
+    iconSize: [38, 38],
+    iconAnchor: [19, 19]
+  });
+
+  // Moving Avatar: Dwi (dari Pasaman Barat menuju tengah)
+  const movingDwiIcon = L.divIcon({
+    className: 'moving-avatar-marker',
+    html: `
+      <div class="moving-avatar moving-avatar-pink" id="moving-dwi-inner">
+        <div class="moving-avatar-pulse"></div>
+        <div class="moving-avatar-ring">
+          <img src="${dwiImg}" onerror="this.src='${cleanBase}images/dw.jpg'" alt="Dwi" class="moving-avatar-img"/>
+        </div>
+        <div class="moving-avatar-pill">
+          <span>Dwi</span>
+        </div>
+      </div>
+    `,
+    iconSize: [38, 38],
+    iconAnchor: [19, 19]
+  });
+
+  // Rendezvous Celebration Marker (Muncul saat bertemu di tengah)
+  const rendezvousIcon = L.divIcon({
+    className: 'rendezvous-marker',
+    html: `
+      <div class="rendezvous-wrapper" id="rendezvous-box">
+        <div class="rendezvous-ring-glow"></div>
+        <div class="rendezvous-burst-heart">💖</div>
+      </div>
+    `,
+    iconSize: [90, 60],
+    iconAnchor: [45, 55]
+  });
+
+  const movingRafiqMarker = L.marker(FALLBACK_ROAD_ROUTE[0], { icon: movingRafiqIcon, zIndexOffset: 850 }).addTo(mapInstance);
+  const movingDwiMarker = L.marker(FALLBACK_ROAD_ROUTE[routeLen - 1], { icon: movingDwiIcon, zIndexOffset: 850 }).addTo(mapInstance);
+  const rendezvousMarker = L.marker(rendezvousCoords, { icon: rendezvousIcon, zIndexOffset: 1000 }).addTo(mapInstance);
+
+  let rafiqIndex = 0;
+  let dwiIndex = routeLen - 1;
+  let journeyMode = 'approaching'; // 'approaching' | 'meeting' | 'returning' | 'paused'
+  let meetingTimer = null;
+
+  // Normalized progress (0 = di rumah, 1 = di titik temu)
+  // Rafiq: index 0 → midIndex  (jarak = midIndex steps)
+  // Dwi  : index routeLen-1 → midIndex  (jarak = routeLen-1-midIndex steps)
+  // Supaya keduanya sampai bersamaan, kita pakai progress 0..1 yang sama,
+  // lalu map ke index masing-masing secara proporsional.
+  let journeyProgress = 0;
+  const dwiTotalSteps = routeLen - 1 - midIndex; // langkah Dwi menuju tengah
+  const PROGRESS_STEP = 1 / Math.max(midIndex, dwiTotalSteps); // 1 langkah = 1/max step
+
+  function setRendezvousVisible(show) {
+    const box = document.getElementById('rendezvous-box');
+    const rafiqInner = document.getElementById('moving-rafiq-inner');
+    const dwiInner = document.getElementById('moving-dwi-inner');
+
+    if (box) {
+      if (show) box.classList.add('rendezvous-active');
+      else box.classList.remove('rendezvous-active');
+    }
+    if (rafiqInner && dwiInner) {
+      if (show) {
+        rafiqInner.classList.add('in-rendezvous');
+        dwiInner.classList.add('in-rendezvous');
+      } else {
+        rafiqInner.classList.remove('in-rendezvous');
+        dwiInner.classList.remove('in-rendezvous');
+      }
+    }
+  }
+
   setInterval(() => {
     if (!mapInstance) return;
-    routeIndex += routeDirection;
-    if (routeIndex >= routeLen - 1) {
-      routeIndex = routeLen - 1;
-      routeDirection = -1;
-    } else if (routeIndex <= 0) {
-      routeIndex = 0;
-      routeDirection = 1;
+
+    if (journeyMode === 'approaching') {
+      journeyProgress = Math.min(1, journeyProgress + PROGRESS_STEP);
+
+      // Map progress ke index masing-masing secara proporsional
+      rafiqIndex = Math.round(journeyProgress * midIndex);
+      dwiIndex = Math.round((routeLen - 1) - journeyProgress * dwiTotalSteps);
+
+      if (journeyProgress >= 1) {
+        rafiqIndex = midIndex;
+        dwiIndex = midIndex;
+
+        movingRafiqMarker.setLatLng(FALLBACK_ROAD_ROUTE[midIndex]);
+        movingDwiMarker.setLatLng(FALLBACK_ROAD_ROUTE[midIndex]);
+
+        journeyMode = 'meeting';
+        setRendezvousVisible(true);
+
+        if (meetingTimer) clearTimeout(meetingTimer);
+        meetingTimer = setTimeout(() => {
+          setRendezvousVisible(false);
+          setTimeout(() => {
+            journeyMode = 'returning';
+          }, 350);
+        }, 3600);
+      } else {
+        const ptR = FALLBACK_ROAD_ROUTE[rafiqIndex];
+        const ptD = FALLBACK_ROAD_ROUTE[dwiIndex];
+        if (ptR) movingRafiqMarker.setLatLng(ptR);
+        if (ptD) movingDwiMarker.setLatLng(ptD);
+      }
+    } else if (journeyMode === 'returning') {
+      journeyProgress = Math.max(0, journeyProgress - PROGRESS_STEP);
+
+      rafiqIndex = Math.round(journeyProgress * midIndex);
+      dwiIndex = Math.round((routeLen - 1) - journeyProgress * dwiTotalSteps);
+
+      if (journeyProgress <= 0) {
+        rafiqIndex = 0;
+        dwiIndex = routeLen - 1;
+
+        movingRafiqMarker.setLatLng(FALLBACK_ROAD_ROUTE[0]);
+        movingDwiMarker.setLatLng(FALLBACK_ROAD_ROUTE[routeLen - 1]);
+
+        journeyMode = 'paused';
+        setTimeout(() => {
+          journeyProgress = 0;
+          journeyMode = 'approaching';
+        }, 1400);
+      } else {
+        const ptR = FALLBACK_ROAD_ROUTE[rafiqIndex];
+        const ptD = FALLBACK_ROAD_ROUTE[dwiIndex];
+        if (ptR) movingRafiqMarker.setLatLng(ptR);
+        if (ptD) movingDwiMarker.setLatLng(ptD);
+      }
     }
-    const currentPt = FALLBACK_ROAD_ROUTE[routeIndex];
-    if (currentPt) {
-      heartMarker.setLatLng(currentPt);
-    }
-  }, 110);
+  }, 75);
 
   // 8. Global Background Drag Listener
   setupBackgroundDragInteraction(mapInstance);
@@ -290,6 +342,8 @@ function setupBackgroundDragInteraction(map) {
   };
 
   window.addEventListener('pointerdown', (e) => {
+    // Hanya aktif saat user berada di Mode Peta Penuh, agar scroll konten web normal tetap 100% mulus!
+    if (!isExploreMode) return;
     if (isInteractiveTarget(e.target)) return;
     isDragging = true;
     startX = e.clientX;
@@ -460,7 +514,7 @@ function createMapControlHub(map) {
     });
   });
 
-  // Toggle Map Layer (Satellite Esri -> OpenStreetMap -> Dark Esri)
+  // Toggle Map Layer (Google Satellite -> OpenStreetMap -> Dark OSM)
   const layerOrder = ['satellite', 'street', 'dark'];
   const layerNames = { satellite: 'Satelit', street: 'Peta Detail', dark: 'Mode Gelap' };
   const layerShortNames = { satellite: 'Satelit', street: 'Detail', dark: 'Gelap' };
@@ -476,6 +530,7 @@ function createMapControlHub(map) {
     const mapBgEl = document.getElementById('global-map-bg');
     if (mapBgEl) {
       mapBgEl.classList.toggle('satellite-mode', currentLayer === 'satellite');
+      mapBgEl.classList.toggle('street-mode', currentLayer === 'street');
     }
 
     if (layerLabel) layerLabel.textContent = layerNames[currentLayer];

@@ -20201,61 +20201,604 @@ export const lettersData = [
   },
   {
     id: 3,
-    date: "01 Januari 2026",
-    subject: "Refleksi dan Target Bersama",
-    subtitle: "Arsip Percakapan • 31 Des 2025 - 01 Jan 2026",
-    content: "Refleksi perjalanan di penghujung tahun dan penetapan target kelulusan serta masa depan bersama.",
+    date: "Des 2024 – Okt 2026",
+    subject: "Momen Spesial & Kenangan Seru",
+    subtitle: "Highlight • Ultah, Anniv, Wisuda & Momen Favoritnya",
+    content: "Kumpulan momen paling berkesan — anniversary, ulang tahun, wisuda, lebaran, Ramadan bareng, sampai obrolan seru sehari-hari.",
     messages: [
       {
-        id: "m301",
+        id: "sp_div1",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "🎂 Ultah Rafiq — 26 September 2025",
+        type: "divider"
+      },
+      {
+        id: "sp1",
         sender: "Dwi",
-        date: "31 Desember 2025",
-        timestamp: "23:45",
-        text: "Gak kerasa ya udah di penghujung tahun 2025...",
+        date: "26 September 2025",
+        timestamp: "06:58",
+        text: "sayang",
         type: "text"
       },
       {
-        id: "m302",
-        sender: "Rafiq",
-        date: "31 Desember 2025",
-        timestamp: "23:48",
-        text: "Iya Dwi, banyak banget kenangan dan proses yang udah kita lewati sepanjang tahun ini.",
-        type: "text"
-      },
-      {
-        id: "m303",
+        id: "sp2",
         sender: "Dwi",
-        date: "31 Desember 2025",
-        timestamp: "23:55",
-        text: "Hitungan menit menuju 2026! Semoga di tahun baru nanti semua target wisuda dan impian kita dilancarkan.",
+        date: "26 September 2025",
+        timestamp: "06:58",
+        text: "mowninggg",
         type: "text"
       },
       {
-        id: "m304",
-        sender: "Rafiq",
-        date: "1 Januari 2026",
+        id: "sp3",
+        sender: "Dwi",
+        date: "26 September 2025",
+        timestamp: "06:58",
+        text: "semangat yaa sayangg buat hari inii...jangan lupa sarapan dan minum air putih yaa 🤍",
+        type: "text"
+      },
+      {
+        id: "sp4",
+        sender: "Dwi",
+        date: "26 September 2025",
+        timestamp: "06:59",
+        text: "masi mau manja2 tadi dahal 😔😔😔",
+        type: "text"
+      },
+      {
+        id: "sp5",
+        sender: "Dwi",
+        date: "26 September 2025",
+        timestamp: "07:00",
+        text: "sayanggg, kamu juga jangan lupa sarapan yaaa, semangatt, bahagia buat hari ini yaaa hihihi",
+        type: "text"
+      },
+      {
+        id: "sp6",
+        sender: "Dwi",
+        date: "26 September 2025",
+        timestamp: "07:01",
+        text: "maacii cintakuu.. kamuu juga yaa semangat sayang, akuu bahagia klo kamu juga bahagia sayangg 🤍🫶🏻💫🌟😚",
+        type: "text"
+      },
+      {
+        id: "sp7",
+        sender: "Dwi",
+        date: "26 September 2025",
+        timestamp: "08:12",
+        text: "papayy sayangg, akuu sayang bangett sama kamuu 😚😚",
+        type: "text"
+      },
+      {
+        id: "sp8",
+        sender: "Dwi",
+        date: "26 September 2025",
+        timestamp: "11:50",
+        text: "btw ini akuu solat di masjid terbesar di kota tangerang sayang",
+        type: "text"
+      },
+      {
+        id: "sp9",
+        sender: "Dwi",
+        date: "26 September 2025",
+        timestamp: "12:08",
+        text: "yayy, dapet pap soljum nyaa, maacii yaaa sayangg, aku sukaaa, ganteng sekalii 😍",
+        type: "text"
+      },
+      {
+        id: "sp_div2",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "🎂 Ultah Dwi — 12 Desember 2024",
+        type: "divider"
+      },
+      {
+        id: "sp10",
+        sender: "Dwi",
+        date: "12 Desember 2024",
+        timestamp: "00:00",
+        text: "Hai haii sayangku, aku belum bobo...aku nungguin kamu ultah wkwkw pas banget nih sayang di jam 00.00, Kamis, 12 Desember 2024",
+        type: "text"
+      },
+      {
+        id: "sp11",
+        sender: "Dwi",
+        date: "12 Desember 2024",
+        timestamp: "00:00",
+        text: "HBD sayang! 🎉🎂 Maaf cuma bisa ngasih ini doang, gak bisa ngasih kado barang kekk orang-orang. Tapi semoga ini tetap bikin kamu seneng ya sayang 😊",
+        type: "text"
+      },
+      {
+        id: "sp12",
+        sender: "Dwi",
+        date: "12 Desember 2024",
         timestamp: "00:01",
-        text: "Selamat Tahun Baru 2026 Dwi! 🎉 Semoga tahun ini membawa kita semakin dekat sama tujuan bersama dan kelulusan lancar.",
+        text: "sehat selalu sayang, jangan pernah bosen sm aku, klo ngambek jangan lama lama ya sayangg",
         type: "text"
       },
       {
-        id: "m305",
+        id: "sp13",
         sender: "Dwi",
-        date: "1 Januari 2026",
-        timestamp: "00:03",
-        text: "Selamat Tahun Baru 2026 Rafiq! Aamiin ya Allah. Terima kasih sudah terus berjuang bareng walau terpisah jarak Tangerang & Pasaman Barat.",
+        date: "12 Desember 2024",
+        timestamp: "00:01",
+        text: "pokoknyaa aku sayang banget sama kamuu 🤍",
         type: "text"
       },
       {
-        id: "m306",
+        id: "sp14",
+        sender: "Dwi",
+        date: "12 Desember 2024",
+        timestamp: "05:31",
+        text: "SAYANGGG LUCU BANGETT 😭, makasih banyak ya pacarr, doa2 baikk nyaa, bunga dari kamu jugaa cantik banget tauuu",
+        type: "text"
+      },
+      {
+        id: "sp15",
+        sender: "Dwi",
+        date: "12 Desember 2024",
+        timestamp: "05:31",
+        text: "enggaa, aku ga bakal pernah bosen sama kamuuu, sayangg, dijamin deh, orng kamu random gini gimana mau bosen 😄",
+        type: "text"
+      },
+      {
+        id: "sp16",
+        sender: "Dwi",
+        date: "12 Desember 2024",
+        timestamp: "05:31",
+        text: "aku jugaaaa sayangg banget sama kamuuu 🤍🤍🤍",
+        type: "text"
+      },
+      {
+        id: "sp_div3",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "💑 Anniversary — 8 Desember 2024",
+        type: "divider"
+      },
+      {
+        id: "sp17",
+        sender: "Dwi",
+        date: "7 Desember 2024",
+        timestamp: "22:05",
+        text: "how cute arghhh ya allah ko bisa manis banget kamu mam gula terus ya sayanggg 😭",
+        type: "text"
+      },
+      {
+        id: "sp18",
+        sender: "Dwi",
+        date: "8 Desember 2024",
+        timestamp: "05:21",
+        text: "sayangg aku udh bangun",
+        type: "text"
+      },
+      {
+        id: "sp19",
+        sender: "Dwi",
+        date: "8 Desember 2024",
+        timestamp: "05:21",
+        text: "maap aku matiin tadii",
+        type: "text"
+      },
+      {
+        id: "sp20",
+        sender: "Dwi",
+        date: "8 Desember 2024",
+        timestamp: "05:34",
+        text: "ai laf yu sayang 🤍",
+        type: "text"
+      },
+      {
+        id: "sp21",
+        sender: "Dwi",
+        date: "8 Desember 2024",
+        timestamp: "05:35",
+        text: "iyaa sayangg gapapaaa, kamuu lucuu deh, bangun cuma utk bangunin aku doang ya berarti sayang? perhatian banget si kamuu 😚",
+        type: "text"
+      },
+      {
+        id: "sp22",
+        sender: "Dwi",
+        date: "8 Desember 2024",
+        timestamp: "05:36",
+        text: "aku ga ngantuk lagi sayang, gara² kena air wudhu 😄",
+        type: "text"
+      },
+      {
+        id: "sp_div4",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "💑 Anniversary — 8 Desember 2025",
+        type: "divider"
+      },
+      {
+        id: "sp23",
+        sender: "Dwi",
+        date: "8 Desember 2025",
+        timestamp: "00:34",
+        text: "happy anniversary kak, kirain aku bakal lupa, tdi sengaja biar kamu tidur nya lewat jam 12 wkwk 😄",
+        type: "text"
+      },
+      {
+        id: "sp24",
+        sender: "Dwi",
+        date: "8 Desember 2025",
+        timestamp: "08:18",
+        text: "mowningg kesayangan",
+        type: "text"
+      },
+      {
+        id: "sp25",
+        sender: "Dwi",
+        date: "8 Desember 2025",
+        timestamp: "08:18",
+        text: "semangat yaa sayangg, have a nice day 🤍",
+        type: "text"
+      },
+      {
+        id: "sp26",
+        sender: "Dwi",
+        date: "8 Desember 2025",
+        timestamp: "08:19",
+        text: "maacii yaa sayang",
+        type: "text"
+      },
+      {
+        id: "sp27",
+        sender: "Dwi",
+        date: "8 Desember 2025",
+        timestamp: "08:19",
+        text: "have a good day jugaaa 😊",
+        type: "text"
+      },
+      {
+        id: "sp_div5",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "🎓 Wisuda Rafiq — 29 September 2026",
+        type: "divider"
+      },
+      {
+        id: "sp28",
+        sender: "Dwi",
+        date: "28 September 2026",
+        timestamp: "22:48",
+        text: "maacii yaa sayang, maaf akuu lagi sibuk bener ini ngurusin ini itu dan kayanya bakal begini sampe 2 atau 3 hari kedepan sayang 🤍",
+        type: "text"
+      },
+      {
+        id: "sp29",
+        sender: "Dwi",
+        date: "28 September 2026",
+        timestamp: "22:50",
+        text: "goodnight sayangkuu, akuu sayangg bangett sama kamuu, kangenn juga sbnrnya 🤍",
+        type: "text"
+      },
+      {
+        id: "sp30",
+        sender: "Dwi",
+        date: "29 September 2026",
+        timestamp: "04:57",
+        text: "akuu juga kangen banget sm kamuu 🫶🏻",
+        type: "text"
+      },
+      {
+        id: "sp31",
+        sender: "Dwi",
+        date: "29 September 2026",
+        timestamp: "06:38",
+        text: "have a nice day yaa istrikku",
+        type: "text"
+      },
+      {
+        id: "sp32",
+        sender: "Dwi",
+        date: "29 September 2026",
+        timestamp: "06:38",
+        text: "jangan lupa sarapan",
+        type: "text"
+      },
+      {
+        id: "sp33",
+        sender: "Dwi",
+        date: "29 September 2026",
+        timestamp: "07:02",
+        text: "maaci yaaa 🤍",
+        type: "text"
+      },
+      {
+        id: "sp_div6",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "🌙 Lebaran — Idul Fitri 30 Maret 2025",
+        type: "divider"
+      },
+      {
+        id: "sp34",
+        sender: "Dwi",
+        date: "30 Maret 2025",
+        timestamp: "19:44",
+        text: "haloo sayangg",
+        type: "text"
+      },
+      {
+        id: "sp35",
+        sender: "Dwi",
+        date: "30 Maret 2025",
+        timestamp: "19:44",
+        text: "🥳🥳🥳",
+        type: "text"
+      },
+      {
+        id: "sp36",
+        sender: "Dwi",
+        date: "30 Maret 2025",
+        timestamp: "19:45",
+        text: "happy eid mubarak broo(sayang) taqabbalallahu minna wa minkum taqabbal ya karim, mohon maaf lahir dan batin ya sayangg 🤍🫶🏻",
+        type: "text"
+      },
+      {
+        id: "sp37",
+        sender: "Dwi",
+        date: "30 Maret 2025",
+        timestamp: "19:45",
+        text: "yaampun sayangg, kata kata dari manaa inii kamuu 😚🤍🫶🏻",
+        type: "text"
+      },
+      {
+        id: "sp38",
+        sender: "Dwi",
+        date: "30 Maret 2025",
+        timestamp: "19:47",
+        text: "akuu cm bisa chatan seadanya sayang untuk malem inii, nanti juga abis isya mau ikut takbir keliling, sayang",
+        type: "text"
+      },
+      {
+        id: "sp39",
+        sender: "Dwi",
+        date: "30 Maret 2025",
+        timestamp: "19:47",
+        text: "iyaa sayangg gapapa kok, semangat yaa sayangg...have fun kamu nyaa 🎉",
+        type: "text"
+      },
+      {
+        id: "sp_div7",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "🌙 Idul Adha — 27 Mei 2026",
+        type: "divider"
+      },
+      {
+        id: "sp40",
         sender: "Rafiq",
-        date: "1 Januari 2026",
-        timestamp: "00:10",
-        text: "Tetap konsisten dan saling mendoakan ya. Ini baru awal dari babak baru perjalanan kita.",
+        date: "27 Mei 2026",
+        timestamp: "07:18",
+        text: "Selamat Hari Raya Idul Adha ya sayangg, di hari kurban ini, kalau kambing sama sapi dikorbanin buat ibadah, aku cuma bisa korbanin waktu tidurku buat bangunin kamu subuh hehe. Selamat Idul Adha sayang! 🐑",
+        type: "text"
+      },
+      {
+        id: "sp41",
+        sender: "Dwi",
+        date: "27 Mei 2026",
+        timestamp: "07:28",
+        text: "ya ampun 😭😭 sayang apa ih, aku ketawa banget baca di gambar nya, kenapa jd puitis gini, trus juga ih apa si kok lucu banget 😭😭😭",
+        type: "text"
+      },
+      {
+        id: "sp42",
+        sender: "Dwi",
+        date: "27 Mei 2026",
+        timestamp: "07:35",
+        text: "maaci ya sayang, minal aidzin wal faidzin jugaa, kita ketemu lagi di idul adha ini hihihihi alhamdulillahh 🤍",
+        type: "text"
+      },
+      {
+        id: "sp43",
+        sender: "Dwi",
+        date: "27 Mei 2026",
+        timestamp: "07:37",
+        text: "aku ngebaca poster nya trus tau, kobisa kata2 nya gitu 😭😭 dapet dari mana ihhh, AMINNN, doa terbaik buat hubungan kita trus ya sayang 🫶🏻",
+        type: "text"
+      },
+      {
+        id: "sp44",
+        sender: "Dwi",
+        date: "27 Mei 2026",
+        timestamp: "07:53",
+        text: "samaa samaa sayang, alhamdulilah udh 2x yaa sayang ketemu idul adha nya kitaa 🤍",
+        type: "text"
+      },
+      {
+        id: "sp_div8",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "🌙 Ramadan Bareng — Februari 2026",
+        type: "divider"
+      },
+      {
+        id: "sp45",
+        sender: "Dwi",
+        date: "18 Februari 2026",
+        timestamp: "21:18",
+        text: "uda selesai sholat tarawih sayangg",
+        type: "text"
+      },
+      {
+        id: "sp46",
+        sender: "Dwi",
+        date: "18 Februari 2026",
+        timestamp: "21:19",
+        text: "masi ngumpul ini mau tadarus 🌙",
+        type: "text"
+      },
+      {
+        id: "sp47",
+        sender: "Dwi",
+        date: "18 Februari 2026",
+        timestamp: "21:37",
+        text: "seruuu ih enak vibes nya sayang",
+        type: "text"
+      },
+      {
+        id: "sp48",
+        sender: "Dwi",
+        date: "18 Februari 2026",
+        timestamp: "21:37",
+        text: "tmn aku belum pulang sayang, aku abis main ml barusan wkwkw",
+        type: "text"
+      },
+      {
+        id: "sp_div9",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "🎮 Main Game Bareng",
+        type: "divider"
+      },
+      {
+        id: "sp49",
+        sender: "Dwi",
+        date: "13 Januari 2025",
+        timestamp: "21:54",
+        text: "aku mw push rank sayang 🎮",
+        type: "text"
+      },
+      {
+        id: "sp50",
+        sender: "Dwi",
+        date: "13 Januari 2025",
+        timestamp: "21:54",
+        text: "aku udaa ga make bra hehehe, kan kalo mw bobo aku lepas dulu sayangg, ga susah lagii deh 😂",
+        type: "text"
+      },
+      {
+        id: "sp51",
+        sender: "Dwi",
+        date: "13 Januari 2025",
+        timestamp: "21:54",
+        text: "klo urusan ML aku izin pelit yaa sayang huhuu 😆",
+        type: "text"
+      },
+      {
+        id: "sp52",
+        sender: "Dwi",
+        date: "25 November 2024",
+        timestamp: "17:57",
+        text: "maap sayangg, aku kira kamu tadi pulang nya jam 5 an gitu....lagi pula aku klo ada tmn pasti pd ngajak mabar sayang hehe",
+        type: "text"
+      },
+      {
+        id: "sp53",
+        sender: "Dwi",
+        date: "25 November 2024",
+        timestamp: "17:57",
+        text: "iyaa istirahat sambil nemenin quality time sama kamu wkwkw",
+        type: "text"
+      },
+      {
+        id: "sp_div10",
+        sender: "system",
+        date: "",
+        timestamp: "",
+        text: "💌 Momen Manis Sehari-hari",
+        type: "divider"
+      },
+      {
+        id: "sp54",
+        sender: "Dwi",
+        date: "1 Februari 2026",
+        timestamp: "17:39",
+        text: "CANTIK NYA PACAR AKUU UTUTUTUTUTUTU.... MANA TOBRUT LAGI 🤤",
+        type: "text"
+      },
+      {
+        id: "sp55",
+        sender: "Dwi",
+        date: "1 Februari 2026",
+        timestamp: "17:55",
+        text: "ya ampun, capslock semua 😭😭 bener nda sayang, aku baru banget mandi itu",
+        type: "text"
+      },
+      {
+        id: "sp56",
+        sender: "Dwi",
+        date: "1 Februari 2026",
+        timestamp: "17:56",
+        text: "baru mandi banget hihihi maaci yaaa sayang, aku keramass",
+        type: "text"
+      },
+      {
+        id: "sp57",
+        sender: "Dwi",
+        date: "21 November 2024",
+        timestamp: "19:06",
+        text: "kita sama² saling pengertian aja, kamu percaya aku, aku percaya kamuu 🤍",
+        type: "text"
+      },
+      {
+        id: "sp58",
+        sender: "Dwi",
+        date: "21 November 2024",
+        timestamp: "19:07",
+        text: "lucu banget, kaya gini aja udaa bikin aku mau kayang, lemah aku sayang 😭",
+        type: "text"
+      },
+      {
+        id: "sp59",
+        sender: "Dwi",
+        date: "5 Desember 2024",
+        timestamp: "20:46",
+        text: "lucuuu kamu sayangg, aku suka kamuu 🤍",
+        type: "text"
+      },
+      {
+        id: "sp60",
+        sender: "Dwi",
+        date: "23 November 2024",
+        timestamp: "15:28",
+        text: "sayangg aku baru bangun",
+        type: "text"
+      },
+      {
+        id: "sp61",
+        sender: "Dwi",
+        date: "23 November 2024",
+        timestamp: "15:29",
+        text: "pas aku mau bobo tadii, ujan deres bgtt...banyak petir ihh, skrg masih ujan ini sayang",
+        type: "text"
+      },
+      {
+        id: "sp62",
+        sender: "Dwi",
+        date: "23 November 2024",
+        timestamp: "15:30",
+        text: "wkkwkw banyak amat sayangg 3 bungkus cilor... buat siapa ajaa kamuu 😂",
+        type: "text"
+      },
+      {
+        id: "sp63",
+        sender: "Rafiq",
+        date: "26 September 2025",
+        timestamp: "11:48",
+        text: "maacii sayang udh doain...aku ga permasalahin kendala nya, aku cuma liat niat kamu mau ngasih kado aja udh seneng banget, selebihnya aku ga liat kurang nya 🤍",
+        type: "text"
+      },
+      {
+        id: "sp64",
+        sender: "Dwi",
+        date: "26 September 2025",
+        timestamp: "11:50",
+        text: "maacii pacar akuu yang cantik, yg gemes, yg lucuuu, yg gemoyy 🤍🤍🤍",
         type: "text"
       }
     ]
   }
 ];
-
 

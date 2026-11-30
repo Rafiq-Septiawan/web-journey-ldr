@@ -24,40 +24,7 @@ export function initProfile(containerId) {
         <p class="section-subtitle">${profileData.subtitle}</p>
       </div>
 
-      <!-- ── 2. CONTAINER LOKASI ── -->
-      <div class="pf-cities-container">
-
-        <!-- KIRI: Tangerang -->
-        <div class="pf-city pf-city--left">
-          <div class="pf-city-icon pf-city-icon--cyan">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h3 class="pf-city-title">Tangerang, Banten</h3>
-        </div>
-
-        <!-- TENGAH: Connector -->
-        <div class="pf-connector">
-          <div class="pf-conn-line-wrap">
-            <div class="pf-conn-node pf-conn-node--left"></div>
-            <div class="pf-conn-line"></div>
-            <div class="pf-conn-plane">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
-            </div>
-            <div class="pf-conn-node pf-conn-node--right"></div>
-          </div>
-        </div>
-
-        <!-- KANAN: Pasaman Barat -->
-        <div class="pf-city pf-city--right">
-          <div class="pf-city-icon pf-city-icon--pink">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h3 class="pf-city-title">Pasaman Barat, Sumatera Barat</h3>
-        </div>
-
-      </div><!-- end pf-cities-container -->
-
-      <!-- ── 3. CONTAINER INFORMASI HUBUNGAN ── -->
+      <!-- ── 2. CONTAINER INFORMASI HUBUNGAN ── -->
       <div class="pf-info-container">
 
         <!-- INFO 01 -->
@@ -96,7 +63,7 @@ export function initProfile(containerId) {
 
       </div><!-- end pf-info-container -->
 
-      <!-- ── 4. DUA CARD PROFIL ── -->
+      <!-- ── 3. DUA CARD PROFIL ── -->
       <div class="pf-profiles-grid">
 
         <!-- CARD RAFIQ -->

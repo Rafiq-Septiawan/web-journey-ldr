@@ -10,7 +10,7 @@ const COORDS = {
 };
 
 let mapInstance = null;
-let currentLayer = 'dark';
+let currentLayer = 'satellite';
 let tileLayers = {};
 let isExploreMode = false;
 
@@ -121,8 +121,11 @@ export function initGlobalMap(containerId = 'global-map-bg') {
   });
 
   // Default to CartoDB Dark Matter: Jauh lebih ringan, hemat kuota, dan bikin garis glow menyala elegan
-  tileLayers.dark.addTo(mapInstance);
-  currentLayer = 'dark';
+  tileLayers.satellite.addTo(mapInstance);
+  currentLayer = 'satellite';
+  if (mapEl) {
+    mapEl.classList.add('satellite-mode');
+  }
 
   // 3. Initial Frame — Focused on Tangerang ↔ Pasaman Barat Route with real card awareness
   requestAnimationFrame(() => {

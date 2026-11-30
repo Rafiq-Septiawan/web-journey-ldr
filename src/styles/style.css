@@ -401,7 +401,7 @@ section {
 .nav-mobile-actions {
   display: none;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .mobile-music-toggle {
@@ -411,12 +411,14 @@ section {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(8, 14, 26, 0.78);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(8, 14, 26, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.38);
   color: #38bdf8;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   flex-shrink: 0;
 }
 
@@ -425,41 +427,58 @@ section {
 }
 
 .mobile-music-toggle.playing {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: rgba(56, 189, 248, 0.8);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
 }
 
 .nav-hamburger {
-  grid-column: 3;
-  justify-self: end;
   display: none;
   flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background: rgba(8, 14, 26, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   cursor: pointer;
-  background: none;
-  border: none;
-  padding: 4px;
+  padding: 0;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.nav-hamburger:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .nav-hamburger span {
   display: block;
-  width: 22px;
+  width: 18px;
   height: 2px;
+  border-radius: 2px;
   background-color: var(--primary-text);
   transition: var(--transition-smooth);
 }
 
 .nav-hamburger.active span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(6.5px) rotate(45deg);
 }
 
 .nav-hamburger.active span:nth-child(2) {
   opacity: 0;
+  transform: scale(0);
 }
 
 .nav-hamburger.active span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-6.5px) rotate(-45deg);
 }
 
 /* ==========================================================================
@@ -2048,7 +2067,7 @@ body.map-explore-mode .hero-floating-content {
 
   /* On mobile (≤768px): Glassmorphic Story Card for High Readability & Clean Visuals */
   .hero-floating-content {
-    top: clamp(52px, 6.5vh, 64px);
+    top: clamp(84px, 11vh, 100px);
     left: 12px;
     right: 12px;
     max-width: calc(100vw - 24px);
@@ -3322,9 +3341,9 @@ body.map-explore-mode .hero-floating-content {
 
 /* ── Main Card: premium glassmorphism container ── */
 .sj-card {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  min-height: 540px;
+  display: block;
+  max-width: 860px;
+  margin: 0 auto;
   background: rgba(9, 14, 27, 0.80);
   backdrop-filter: blur(24px) saturate(1.8);
   -webkit-backdrop-filter: blur(24px) saturate(1.8);
@@ -3359,11 +3378,11 @@ body.map-explore-mode .hero-floating-content {
 .sj-left {
   position: relative;
   z-index: 1;
-  padding: clamp(28px, 3.5vw, 44px);
+  padding: clamp(28px, 4vw, 48px);
   display: flex;
   flex-direction: column;
   gap: 0;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: none;
 }
 
 /* Label row */
@@ -6344,26 +6363,37 @@ textarea.form-control {
 
   /* Navbar */
   .navbar-inner {
-    padding: 14px clamp(16px, 4vw, 24px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px clamp(16px, 4vw, 24px);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
   }
 
   .nav-menu,
   .nav-cta {
-    display: none;
+    display: none !important;
   }
 
   .nav-mobile-actions {
-    display: flex;
+    display: flex !important;
     align-items: center;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   .nav-hamburger {
-    display: flex;
-    min-width: 44px;
-    min-height: 44px;
-    align-items: center;
-    justify-content: center;
+    display: flex !important;
   }
 
   /* Sections */

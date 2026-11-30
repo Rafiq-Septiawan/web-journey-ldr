@@ -11,7 +11,7 @@ export const profileData = {
   profiles: [
     {
       id: "01",
-      name: "Rafiq Septiawan, S.Kom",
+      name: "Rafiq Septiawan",
       birthDate: "26 September 2004",
       location: "Tangerang, Banten",
       bio: "Suka mencari kesibukan, mulai dari ngegame, koleksi mainan, sampai mencoba berbagai hal yang bikin hari-hari tetap seru.",
@@ -20,7 +20,7 @@ export const profileData = {
     },
     {
       id: "02",
-      name: "Dwi Mulya Sugih Rahayu, S.E",
+      name: "Dwi Mulya Sugih Rahayu",
       birthDate: "12 Desember 2006",
       location: "Pasaman Barat, Sumatera Barat",
       bio: "Suka bercerita, menghabiskan waktu bersama teman, jajan, berkarya, dan mencoba berbagai hal baru yang menarik.",

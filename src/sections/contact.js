@@ -11,16 +11,16 @@ export function initContact(containerId) {
       <div class="section-header">
         <div class="section-badge">CATATAN & DOA</div>
         <h2 class="section-title">Tinggalkan Pesan Hangat untuk Kita</h2>
-        <p class="section-subtitle">Ada doa manis atau kesan yang ingin kamu sampaikan untuk perjalanan Rafiq & Dwi?</p>
+        <p class="section-subtitle">Ada doa manis atau pesan yang pengen kamu sampein buat Rafiq & Dwi?</p>
       </div>
 
       <div class="feedback-layout">
 
         <!-- Left column: Info -->
         <div class="feedback-info">
-          <h3 class="feedback-headline">Setiap doa & ucapan<br>sangat berarti.</h3>
+          <h3 class="feedback-headline">Setiap doa & ucapan<br>berarti banget buat kita.</h3>
           <p class="feedback-body">
-            Terima kasih sudah ikut melihat dan mendoakan perjalanan kami. Doa dan pesan baik dari kamu selalu membawa senyuman di antara Tangerang dan Pasaman Barat.
+            Makasih udah ikut ngikutin dan doain cerita kita. Doa dan pesan baik dari kamu selalu bikin seneng di antara Tangerang dan Pasaman Barat.
           </p>
 
           <div class="feedback-email-block">
@@ -42,7 +42,7 @@ export function initContact(containerId) {
           <form class="contact-form" id="contact-form">
             <div class="form-group">
               <label for="contact-name">Nama Kamu</label>
-              <input type="text" id="contact-name" class="form-control" placeholder="Tuliskan namamu..." required />
+              <input type="text" id="contact-name" class="form-control" placeholder="Tulis namamu di sini..." required />
             </div>
 
             <div class="form-group">
@@ -52,11 +52,11 @@ export function initContact(containerId) {
 
             <div class="form-group">
               <label for="contact-message">Pesan & Doa Manis</label>
-              <textarea id="contact-message" class="form-control" placeholder="Tuliskan ucapan atau doa baikmu untuk Rafiq & Dwi..." required></textarea>
+              <textarea id="contact-message" class="form-control" placeholder="Tulis ucapan atau doa baikmu buat Rafiq & Dwi..." required></textarea>
             </div>
 
             <div class="form-feedback" id="form-feedback">
-              ✓ Terima kasih banyak atas doa dan pesan manisnya! ❤️
+              ✓ Makasih banyak ya atas doa dan pesan manisnya! ❤️
             </div>
 
             <button type="submit" class="btn btn-primary btn-block contact-submit-btn">

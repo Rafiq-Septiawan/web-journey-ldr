@@ -4,7 +4,7 @@ export const lettersData = [
     "date": "8 Nov 2024 – 13 Apr 2025",
     "subject": "Awal Perkenalan & Obrolan Telegram",
     "subtitle": "Arsip Percakapan • 8 Nov 2024 - 13 Apr 2025",
-    "content": "Arsip lengkap obrolan Telegram dari awal perkenalan di November 2024 hingga April 2025.",
+    "content": "Arsip lengkap obrolan Telegram dari awal kenalan di November 2024 sampai April 2025.",
     "messages": [
       {
         "id": "tg_1",
@@ -20196,7 +20196,7 @@ export const lettersData = [
     date: "21 Nov 2024 – 23 Agu 2026",
     subject: "Arsip Obrolan WhatsApp",
     subtitle: "Arsip Percakapan • 21 Nov 2024 - 23 Agu 2026",
-    content: "Arsip lengkap 181.891 pesan WhatsApp dari November 2024 hingga Agustus 2026.",
+    content: "Arsip lengkap 181.891 pesan WhatsApp dari November 2024 sampai Agustus 2026.",
     externalUrl: "./data/wa-chat.json"
   },
   {
@@ -20204,7 +20204,7 @@ export const lettersData = [
     "date": "Des 2024 – Sep 2026",
     "subject": "Momen Spesial & Kenangan Seru",
     "subtitle": "Arsip Pilihan • Ultah, Anniv, Sidang, Wisuda, Lebaran & Mabar",
-    "content": "Kumpulan momen paling berkesan dari obrolan WhatsApp — mulai dari jadian, ulang tahun, anniversary, Lebaran, Idul Adha, sidang skripsi, wisuda, hingga keseruan mabar.",
+    "content": "Kumpulan momen paling berkesan dari obrolan WhatsApp, mulai dari jadian, ulang tahun, anniversary, Lebaran, Idul Adha, sidang skripsi, wisuda, sampai keseruan mabar.",
     "messages": [
       {
         "id": "sp_001",

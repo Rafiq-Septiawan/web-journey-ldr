@@ -30,7 +30,7 @@ export function initTimeline(containerId) {
     <div class="timeline-container">
       <div class="timeline-header fade-up">
         <h2 class="timeline-title">Linimasa Perjalanan</h2>
-        <p class="timeline-subtitle">Catatan kecil dari awal perkenalan hingga cerita yang masih berjalan.</p>
+        <p class="timeline-subtitle">Catatan kecil dari awal kenalan sampai cerita kita yang masih lanjut terus.</p>
       </div>
 
       <div class="timeline-track">

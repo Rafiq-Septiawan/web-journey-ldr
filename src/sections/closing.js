@@ -15,8 +15,7 @@ export function initClosing(containerId) {
             </div>
           </div>
           <p class="footer-story-desc">
-            Dua insan, dua kota yang berbeda, dipertemukan oleh takdir dan dirajut dengan rasa percaya.
-            Dari Tangerang hingga Pasaman Barat, cerita ini akan selalu menemukan jalannya untuk pulang.
+            Dua orang dari dua kota berbeda, ketemu nggak sengaja dan jalanin cerita ini dengan rasa percaya. Dari Tangerang sampai Pasaman Barat, cerita ini bakal selalu nemu jalannya buat pulang.
           </p>
         </div>
 
@@ -24,9 +23,8 @@ export function initClosing(containerId) {
           <h5>Kisah & Linimasa</h5>
           <ul class="footer-links">
             <li><a href="#home">Beranda</a></li>
-            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#about">Tentang Kita</a></li>
             <li><a href="#profile">Profil Pasangan</a></li>
-            <li><a href="#journey">Kisah Perjalanan</a></li>
             <li><a href="#timeline">Linimasa & Milestone</a></li>
           </ul>
         </div>
@@ -37,7 +35,6 @@ export function initClosing(containerId) {
             <li><a href="#gallery">Galeri Momen</a></li>
             <li><a href="#letters">Arsip Obrolan</a></li>
             <li><a href="#playlist">Lagu Perjalanan</a></li>
-            <li><a href="#dreams">Mimpi Bersama</a></li>
             <li><a href="#contact">Kirim Pesan</a></li>
           </ul>
         </div>
@@ -46,16 +43,16 @@ export function initClosing(containerId) {
           <h5>Catatan Rindu</h5>
           <div class="footer-love-card">
             <p class="footer-love-quote">
-              "Jarak hanyalah jeda geografis. Setiap kali rindu bersuara, ada hati yang selalu saling menunggu di ujung sana."
+              "Jarak cuma soal lokasi aja. Setiap kali rindu, selalu ada hati yang saling nunggu di ujung sana."
             </p>
-            <span class="footer-love-sign">— Rafiq & Dwi 💕</span>
+            <span class="footer-love-sign">Rafiq & Dwi 💕</span>
           </div>
         </div>
       </div>
 
       <!-- Bottom Row: Signature -->
       <div class="footer-bottom-bar">
-        <p>Dirajut dengan segenap cinta & rasa ❤️ Rafiq & Dwi • 2024–2026</p>
+        <p>Dibuat dengan penuh cinta ❤️ Rafiq & Dwi • 2024–2026</p>
       </div>
     </div>
   `;

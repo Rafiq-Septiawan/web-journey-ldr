@@ -117,7 +117,7 @@ function renderPlaylistItem(song, index, isActive) {
 }
 
 function renderDetailPanel(song) {
-  const displayDate = song.date ? song.date : "Bagian dari Playlist Kami";
+  const displayDate = song.date ? song.date : "Bagian dari Playlist Kita";
 
   return `
     <div class="mj-detail-content" id="mj-detail-content">
@@ -518,7 +518,7 @@ export function initPlaylist(containerId) {
       <div class="mj-header">
         <div class="section-badge mj-badge">🎵 MUSIK PERJALANAN</div>
         <h2 class="section-title mj-title">Musik Perjalanan</h2>
-        <p class="section-subtitle mj-subtitle">Lagu yang menemani setiap momen perjalanan kami.</p>
+        <p class="section-subtitle mj-subtitle">Lagu-lagu yang selalu nemenin setiap momen cerita kita.</p>
       </div>
 
       <!-- MAIN LAYOUT -->

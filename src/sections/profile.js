@@ -34,7 +34,7 @@ export function initProfile(containerId) {
           </div>
           <div class="pf-info-label">TERPISAH SEJAUH</div>
           <div class="pf-info-value pf-info-value--cyan">${profileData.connection.distance}</div>
-          <p class="pf-info-desc">Jarak yang tidak dekat,<br>tapi tidak pernah mengurangi rasa.</p>
+          <p class="pf-info-desc">Jaraknya emang nggak deket,<br>tapi nggak pernah ngurangin rasa.</p>
         </div>
 
         <div class="pf-info-divider"></div>
@@ -46,7 +46,7 @@ export function initProfile(containerId) {
           </div>
           <div class="pf-info-label">TERHUBUNG MELALUI</div>
           <div class="pf-info-value pf-info-value--purple">${profileData.connection.communication}</div>
-          <p class="pf-info-desc">Berbagai cara untuk tetap hadir<br>di setiap hari.</p>
+          <p class="pf-info-desc">Banyak cara biar tetep hadir<br>di setiap harinya.</p>
         </div>
 
         <div class="pf-info-divider"></div>
@@ -58,7 +58,7 @@ export function initProfile(containerId) {
           </div>
           <div class="pf-info-label">DIMULAI PADA</div>
           <div class="pf-info-value pf-info-value--pink">${profileData.connection.startDate}</div>
-          <p class="pf-info-desc">Sebuah keputusan untuk<br>menjalani cerita ini bersama.</p>
+          <p class="pf-info-desc">Keputusan kita buat<br>jalanin cerita ini bareng.</p>
         </div>
 
       </div><!-- end pf-info-container -->

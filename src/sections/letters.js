@@ -32,7 +32,7 @@ export function initLetters(containerId) {
       <div class="section-header">
         <div class="section-badge">ARSIP DOKUMEN</div>
         <h2 class="section-title">Arsip Komunikasi</h2>
-        <p class="section-subtitle">Kumpulan percakapan dan pesan yang menjadi bagian dari perjalanan.</p>
+        <p class="section-subtitle">Kumpulan chat dan obrolan yang jadi bagian dari cerita kita.</p>
       </div>
       <div class="archive-grid">
         ${archivesHtml}

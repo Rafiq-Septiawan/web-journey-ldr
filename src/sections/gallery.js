@@ -23,7 +23,7 @@ export function initGallery(containerId) {
       <div class="section-header">
         <div class="section-badge">ARSIP VISUAL</div>
         <h2 class="section-title">Dokumentasi</h2>
-        <p class="section-subtitle">Galeri momen penting dan catatan perjalanan hidup kami.</p>
+        <p class="section-subtitle">Galeri momen penting dan catatan cerita hidup kita.</p>
       </div>
 
       <div class="documentation-grid">
@@ -39,7 +39,7 @@ export function initGallery(containerId) {
       const idx = item.getAttribute('data-index');
       const data = galleryData[idx];
       if (window.openLightbox) {
-        const fullCaption = data.title ? `${data.title} — ${data.description || data.caption}` : data.caption;
+        const fullCaption = data.title ? `${data.title}: ${data.description || data.caption}` : data.caption;
         window.openLightbox(data.src, fullCaption);
       }
     });

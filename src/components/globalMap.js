@@ -30,25 +30,15 @@ export function fitRouteBounds(animate = false) {
       paddingTopLeft: isMobile ? [70, 24] : [80, 80],
       paddingBottomRight: isMobile ? [90, 24] : [80, 80],
       animate: animate,
-      maxZoom: isMobile ? 6.6 : 7.2
+      maxZoom: isMobile ? 6.8 : 7.2
     });
   } else {
-    // Mode Default: Ukur kartu hero secara real-time agar Pasaman berada tepat di bawah kartu,
-    // Tangerang di atas toolbar, dan kedua marker tidak terpotong di kiri/kanan.
-    let topPad = isMobile ? 250 : 70;
-    const heroCard = document.getElementById('hero-floating-content');
-    if (heroCard && isMobile) {
-      const rect = heroCard.getBoundingClientRect();
-      if (rect.bottom > 50 && rect.bottom < window.innerHeight * 0.65) {
-        topPad = Math.round(rect.bottom + 20);
-      }
-    }
-
+    // Mode Default: Fokus tetap dari Pasaman Barat ke Tangerang saja
     mapInstance.fitBounds(ROUTE_BOUNDS, {
-      paddingTopLeft: isMobile ? [topPad, 26] : [70, 460],
-      paddingBottomRight: isMobile ? [90, 26] : [70, 60],
+      paddingTopLeft: isMobile ? [70, 28] : [70, 440],
+      paddingBottomRight: isMobile ? [80, 28] : [70, 60],
       animate: animate,
-      maxZoom: isMobile ? 6.35 : 7.2
+      maxZoom: isMobile ? 6.8 : 7.2
     });
   }
 }
@@ -80,20 +70,23 @@ export function initGlobalMap(containerId = 'global-map-bg') {
   const isMobile = window.innerWidth < 768;
 
   // 1. Initialize Leaflet Map (Fokus Peta Sumatera & Jawa)
+  // Interaksi peta (drag/zoom) dinonaktifkan secara default agar scroll halaman di HP/desktop lancar
   mapInstance = L.map(containerId, {
     center: [-3.0, 103.2],
-    zoom: isMobile ? 6.15 : 6.85,
+    zoom: isMobile ? 5.8 : 6.85,
     zoomSnap: 0.05,
     zoomDelta: 0.5,
     minZoom: 3,
     maxZoom: 18,
     zoomControl: false,
     attributionControl: false,
-    dragging: true,
-    doubleClickZoom: true,
+    dragging: false,
+    doubleClickZoom: false,
     boxZoom: false,
-    scrollWheelZoom: false, // Prevents interfering with page scroll; enabled in Explore Mode
-    touchZoom: true,
+    scrollWheelZoom: false,
+    touchZoom: false,
+    keyboard: false,
+    tap: false,
     tapHold: false,
     maxBounds: [[-18, 90], [15, 145]], // Covers entire Indonesian archipelago & Southeast Asia
     maxBoundsViscosity: 0.7
@@ -546,9 +539,19 @@ function createMapControlHub(map) {
     document.body.classList.toggle('map-explore-mode', active);
     if (map) {
       if (active) {
-        map.scrollWheelZoom.enable();
+        map.dragging?.enable();
+        map.touchZoom?.enable();
+        map.doubleClickZoom?.enable();
+        map.scrollWheelZoom?.enable();
+        map.boxZoom?.enable();
+        map.keyboard?.enable();
       } else {
-        map.scrollWheelZoom.disable();
+        map.dragging?.disable();
+        map.touchZoom?.disable();
+        map.doubleClickZoom?.disable();
+        map.scrollWheelZoom?.disable();
+        map.boxZoom?.disable();
+        map.keyboard?.disable();
       }
       fitRouteBounds(true);
     }
@@ -594,10 +597,15 @@ function createMapControlHub(map) {
     }
   };
 
+  let lastViewportWidth = window.innerWidth;
   window.addEventListener('scroll', onScrollOrResize, { passive: true });
   window.addEventListener('resize', () => {
     onScrollOrResize();
-    fitRouteBounds(false);
+    const currentWidth = window.innerWidth;
+    if (currentWidth !== lastViewportWidth) {
+      lastViewportWidth = currentWidth;
+      fitRouteBounds(false);
+    }
   }, { passive: true });
   updateHubVisibility();
 }

@@ -703,49 +703,7 @@ section#home,
   background-color: transparent !important;
 }
 
-/* Background Dragging Interactivity Across Whole Website */
-#main-content,
-section,
-.inner-wrapper,
-.container,
-.section-header {
-  pointer-events: none;
-}
-
-/* Interactive elements maintain full native responsiveness */
-.navbar,
-.card,
-.sj-card,
-.profile-card,
-.timeline-item,
-.gallery-item,
-.corp-card,
-.archive-card,
-.letter-card,
-.playlist-card,
-.dream-card,
-.contact-card,
-.footer-section,
-.hero-floating-content,
-.hero-cta-btn,
-.hero-cta-btn-secondary,
-.hero-map-hint-pill,
-.hero-compass-rose,
-.btn,
-button,
-a,
-input,
-textarea,
-select,
-.audio-player-wrapper,
-.audio-control-bar,
-.map-control-hub,
-.leaflet-interactive,
-.custom-avatar-marker,
-.leaflet-popup {
-  pointer-events: auto;
-}
-
+/* Normal mode: keep page scrolling 100% native everywhere */
 /* Global Fixed Leaflet Map Canvas Background */
 .global-map-bg {
   position: fixed !important;
@@ -755,13 +713,25 @@ select,
   height: 100vh !important;
   height: 100dvh !important;
   z-index: 0 !important;
-  pointer-events: auto !important;
-  cursor: grab;
+  pointer-events: none !important;
+  touch-action: auto !important;
+  cursor: default;
   background-color: #040810;
   overflow: hidden;
 }
 
-.global-map-bg:active,
+body:not(.map-explore-mode) .global-map-bg * {
+  pointer-events: none !important;
+  touch-action: auto !important;
+}
+
+body.map-explore-mode .global-map-bg {
+  pointer-events: auto !important;
+  touch-action: none !important;
+  cursor: grab;
+}
+
+body.map-explore-mode .global-map-bg:active,
 body.map-is-panning,
 body.map-is-panning * {
   cursor: grabbing !important;
@@ -1211,6 +1181,12 @@ body.map-explore-mode .map-control-hub {
 
 /* Hide the trigger button when explore mode is already active */
 body.map-explore-mode .map-explore-toggle-btn {
+  display: none !important;
+}
+
+/* Hide pan/zoom toolbar & zoom buttons in normal fixed mode; show only in Explore Mode */
+body:not(.map-explore-mode) .map-quick-toolbar,
+body:not(.map-explore-mode) .map-zoom-buttons {
   display: none !important;
 }
 

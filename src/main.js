@@ -12,7 +12,7 @@ import { initHome } from './sections/home.js';
 import { initAbout } from './sections/about.js';
 import { initProfile } from './sections/profile.js';
 import { initTimeline } from './sections/timeline.js';
-import { initGallery } from './sections/gallery.js';
+// import { initGallery } from './sections/gallery.js';
 import { initLetters } from './sections/letters.js';
 import { initPlaylist } from './sections/playlist.js';
 import { initContact } from './sections/contact.js';
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAbout('about');
   initProfile('profile');
   initTimeline('timeline');
-  initGallery('gallery');
+  // initGallery('gallery');
   initLetters('letters');
   initPlaylist('playlist');
   initContact('contact');

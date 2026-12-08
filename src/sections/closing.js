@@ -32,7 +32,7 @@ export function initClosing(containerId) {
         <div class="footer-col">
           <h5>Kenangan & Rasa</h5>
           <ul class="footer-links">
-            <li><a href="#gallery">Galeri Momen</a></li>
+            <!-- <li><a href="#gallery">Galeri Momen</a></li> -->
             <li><a href="#letters">Arsip Obrolan</a></li>
             <li><a href="#playlist">Lagu Perjalanan</a></li>
             <li><a href="#contact">Kirim Pesan</a></li>

@@ -21,6 +21,6 @@ export const dreamsData = [
   },
   {
     title: "Keluarga Impian",
-    description: "Memiliki keluarga kecil dengan lima anak (empat laki-laki dan satu perempuan) di rumah yang kami bangun bersama."
+    description: "Memiliki keluarga kecil dengan sepuluh anak (satu laki-laki dan sembilan perempuan) di rumah yang kami bangun bersama."
   }
 ];

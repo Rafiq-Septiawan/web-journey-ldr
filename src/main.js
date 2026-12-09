@@ -15,6 +15,7 @@ import { initTimeline } from './sections/timeline.js';
 // import { initGallery } from './sections/gallery.js';
 import { initLetters } from './sections/letters.js';
 import { initPlaylist } from './sections/playlist.js';
+import { initDreams } from './sections/dreams.js';
 import { initContact } from './sections/contact.js';
 import { initClosing } from './sections/closing.js';
 
@@ -40,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // initGallery('gallery');
   initLetters('letters');
   initPlaylist('playlist');
+  initDreams('dreams');
   initContact('contact');
   initClosing('closing');
 

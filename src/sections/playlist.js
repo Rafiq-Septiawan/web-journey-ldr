@@ -1,4 +1,6 @@
-import { playlist, spotifyPlaylistUrl } from '../data/playlist.js';
+import { playlist, spotifyPlaylistUrl, spotifyPlaylistId, buildPlaylistFromSpotify } from '../data/playlist.js';
+
+let activePlaylist = [...playlist];
 import { pauseBackgroundMusic, addAudioListener } from '../components/audioController.js';
 
 // ─────────────────────────────────────────────────────────────
@@ -219,7 +221,7 @@ function renderDetailPanel(song) {
 // Update UI States
 // ─────────────────────────────────────────────────────────────
 function updateTrackListState() {
-  playlist.forEach((_, i) => {
+  activePlaylist.forEach((_, i) => {
     const item = document.getElementById(`mj-track-${i}`);
     const playIcon = document.querySelector(`#mj-play-btn-${i} .mj-play-icon`);
     const pauseIcon = document.querySelector(`#mj-play-btn-${i} .mj-pause-icon`);
@@ -249,7 +251,7 @@ function updateMainPlayerUI() {
 function updateSpotifyButton() {
   const spotifyBtn = document.getElementById('mj-spotify-btn');
   if (spotifyBtn) {
-    const song = playlist[currentTrackIndex];
+    const song = activePlaylist[currentTrackIndex];
     const url = song?.spotifyUrl || spotifyPlaylistUrl || '';
     if (url) {
       spotifyBtn.href = url;
@@ -291,7 +293,7 @@ function startProgressTicker() {
 // Select & play / pause song
 // ─────────────────────────────────────────────────────────────
 function selectTrack(index, autoPlay = false) {
-  const song = playlist[index];
+  const song = activePlaylist[index];
   if (!song) return;
 
   // If clicking same track — toggle play/pause
@@ -327,7 +329,7 @@ function selectTrack(index, autoPlay = false) {
 }
 
 function playCurrentTrack() {
-  const song = playlist[currentTrackIndex];
+  const song = activePlaylist[currentTrackIndex];
   if (!song) return;
 
   if (!currentAudio || currentAudio.src !== song.audio) {
@@ -357,7 +359,7 @@ function playCurrentTrack() {
       updateTrackListState();
       updateMainPlayerUI();
       // Auto-advance to next track
-      if (currentTrackIndex < playlist.length - 1) {
+      if (currentTrackIndex < activePlaylist.length - 1) {
         selectTrack(currentTrackIndex + 1, true);
       }
     });
@@ -420,7 +422,7 @@ function bindDetailControls() {
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
       const next = currentTrackIndex + 1;
-      if (next < playlist.length) selectTrack(next, isPlaying);
+      if (next < activePlaylist.length) selectTrack(next, isPlaying);
     });
   }
 
@@ -440,7 +442,7 @@ function bindDetailControls() {
 // Preload metadata duration for all tracks
 // ─────────────────────────────────────────────────────────────
 function preloadTrackDurations() {
-  playlist.forEach((song, index) => {
+  activePlaylist.forEach((song, index) => {
     if (song.duration && song.duration !== '--:--') {
       const trackDurEl = document.querySelector(`#mj-track-${index} .mj-track-duration`);
       if (trackDurEl) trackDurEl.textContent = song.duration;
@@ -503,13 +505,14 @@ export function initPlaylist(containerId) {
   if (!container) return;
 
   // Reset state on initialization so track #0 (01 - Bermuara) is ALWAYS default active
+  activePlaylist = [...playlist];
   stopCurrentAudio();
   currentTrackIndex = 0;
   isPlaying = false;
 
   container.className = 'fade-up';
 
-  const firstSong = playlist[0];
+  const firstSong = activePlaylist[0];
 
   container.innerHTML = `
     <div class="mj-section">
@@ -529,13 +532,13 @@ export function initPlaylist(containerId) {
           <div class="mj-playlist-card">
             <div class="mj-playlist-header">
               <div class="mj-playlist-info">
-                <span class="mj-playlist-count">${playlist.length} Lagu</span>
+                <span class="mj-playlist-count">${activePlaylist.length} Lagu</span>
                 <span class="mj-playlist-label">Personal Playlist</span>
               </div>
             </div>
 
             <div class="mj-tracklist" id="mj-tracklist">
-              ${playlist.map((song, i) => renderPlaylistItem(song, i, i === 0)).join('')}
+              ${activePlaylist.map((song, i) => renderPlaylistItem(song, i, i === 0)).join('')}
             </div>
 
             <!-- FOOTER SECTION -->
@@ -599,6 +602,7 @@ export function initPlaylist(containerId) {
   bindDetailControls();
   updateTrackListState();
   preloadTrackDurations();
+  syncLiveSpotifyPlaylist();
 
   // If floating background player plays, pause playlist audio
   addAudioListener((state) => {
@@ -611,3 +615,86 @@ export function initPlaylist(containerId) {
   });
 }
 
+
+
+function formatDurationMs(ms) {
+  if (!ms || isNaN(ms)) return '--:--';
+  const totalSeconds = Math.floor(ms / 1000);
+  const m = Math.floor(totalSeconds / 60);
+  const s = totalSeconds % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+async function syncLiveSpotifyPlaylist() {
+  if (!spotifyPlaylistId) return;
+  try {
+    const embedUrl = `https://open.spotify.com/embed/playlist/${spotifyPlaylistId}`;
+    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(embedUrl)}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+
+    const res = await fetch(proxyUrl, { signal: controller.signal });
+    clearTimeout(timer);
+    if (!res.ok) return;
+
+    const html = await res.text();
+    const match = html.match(/<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/);
+    if (!match) return;
+
+    const nextData = JSON.parse(match[1]);
+    const entity = nextData?.props?.pageProps?.state?.data?.entity;
+    if (!entity || !Array.isArray(entity.trackList) || entity.trackList.length === 0) return;
+
+    const rawTracks = entity.trackList.map((track) => {
+      const trackId = (track.uri || '').split(':').pop() || '';
+      return {
+        spotifyTrackId: trackId,
+        title: (track.title || '').trim(),
+        artist: (track.subtitle || '').replace(/\u00a0/g, ' ').trim(),
+        duration: formatDurationMs(track.duration),
+        spotifyUrl: trackId ? `https://open.spotify.com/track/${trackId}` : '',
+        previewUrl: track.audioPreview?.url || ''
+      };
+    });
+
+    const liveList = buildPlaylistFromSpotify(rawTracks);
+    const oldSig = activePlaylist.map(t => t.spotifyTrackId || t.title).join('|');
+    const newSig = liveList.map(t => t.spotifyTrackId || t.title).join('|');
+
+    const labelEl = document.querySelector('.mj-playlist-label');
+    if (labelEl) labelEl.textContent = 'Tersinkron Spotify';
+
+    if (oldSig === newSig) return;
+
+    const currentSongId = activePlaylist[currentTrackIndex]?.spotifyTrackId;
+    activePlaylist = liveList;
+
+    const newIndex = currentSongId
+      ? activePlaylist.findIndex(t => t.spotifyTrackId === currentSongId)
+      : 0;
+    currentTrackIndex = newIndex >= 0 ? newIndex : 0;
+
+    const tracklistEl = document.getElementById('mj-tracklist');
+    if (tracklistEl) {
+      tracklistEl.innerHTML = activePlaylist
+        .map((song, i) => renderPlaylistItem(song, i, i === currentTrackIndex))
+        .join('');
+    }
+
+    const countEl = document.querySelector('.mj-playlist-count');
+    if (countEl) countEl.textContent = `${activePlaylist.length} Lagu`;
+
+    if (!isPlaying) {
+      const detailWrapper = document.getElementById('mj-detail-wrapper');
+      if (detailWrapper && activePlaylist[currentTrackIndex]) {
+        detailWrapper.innerHTML = renderDetailPanel(activePlaylist[currentTrackIndex]);
+        bindDetailControls();
+      }
+    }
+
+    updateTrackListState();
+    preloadTrackDurations();
+  } catch {
+    // Silent fallback to build-time synced Spotify playlist
+  }
+}

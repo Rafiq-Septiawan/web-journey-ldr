@@ -151,12 +151,12 @@ export function initGlobalMap(containerId = 'global-map-bg') {
     lineJoin: 'round'
   }).addTo(mapInstance);
 
-  // 7. Interactive Rendezvous Journey: Rafiq & Dwi Saling Berjalan & Bertemu di Tengah
+  // 7. Interactive Journey: Rafiq berjalan dari Tangerang menuju Pasaman Barat, Dwi tetap di Pasaman Barat
   const routeLen = FALLBACK_ROAD_ROUTE.length;
-  const midIndex = Math.floor(routeLen / 2);
-  const rendezvousCoords = FALLBACK_ROAD_ROUTE[midIndex];
+  const lastIndex = routeLen - 1;
+  const dwiCoords = FALLBACK_ROAD_ROUTE[lastIndex];
 
-  // Moving Avatar: Rafiq (dari Tangerang menuju tengah)
+  // Moving Avatar: Rafiq (dari Tangerang menuju Pasaman Barat)
   const movingRafiqIcon = L.divIcon({
     className: 'moving-avatar-marker',
     html: `
@@ -174,7 +174,7 @@ export function initGlobalMap(containerId = 'global-map-bg') {
     iconAnchor: [19, 19]
   });
 
-  // Moving Avatar: Dwi (dari Pasaman Barat menuju tengah)
+  // Static Avatar: Dwi (tetap diam di Pasaman Barat)
   const movingDwiIcon = L.divIcon({
     className: 'moving-avatar-marker',
     html: `
@@ -192,7 +192,7 @@ export function initGlobalMap(containerId = 'global-map-bg') {
     iconAnchor: [19, 19]
   });
 
-  // Rendezvous Celebration Marker (Muncul saat bertemu di tengah)
+  // Rendezvous Celebration Marker (Muncul saat Rafiq tiba di Pasaman Barat)
   const rendezvousIcon = L.divIcon({
     className: 'rendezvous-marker',
     html: `
@@ -206,22 +206,16 @@ export function initGlobalMap(containerId = 'global-map-bg') {
   });
 
   const movingRafiqMarker = L.marker(FALLBACK_ROAD_ROUTE[0], { icon: movingRafiqIcon, zIndexOffset: 850 }).addTo(mapInstance);
-  const movingDwiMarker = L.marker(FALLBACK_ROAD_ROUTE[routeLen - 1], { icon: movingDwiIcon, zIndexOffset: 850 }).addTo(mapInstance);
-  const rendezvousMarker = L.marker(rendezvousCoords, { icon: rendezvousIcon, zIndexOffset: 1000 }).addTo(mapInstance);
+  L.marker(dwiCoords, { icon: movingDwiIcon, zIndexOffset: 850 }).addTo(mapInstance);
+  L.marker(dwiCoords, { icon: rendezvousIcon, zIndexOffset: 1000 }).addTo(mapInstance);
 
   let rafiqIndex = 0;
-  let dwiIndex = routeLen - 1;
   let journeyMode = 'approaching'; // 'approaching' | 'meeting' | 'returning' | 'paused'
   let meetingTimer = null;
 
-  // Normalized progress (0 = di rumah, 1 = di titik temu)
-  // Rafiq: index 0 → midIndex  (jarak = midIndex steps)
-  // Dwi  : index routeLen-1 → midIndex  (jarak = routeLen-1-midIndex steps)
-  // Supaya keduanya sampai bersamaan, kita pakai progress 0..1 yang sama,
-  // lalu map ke index masing-masing secara proporsional.
+  // Normalized progress (0 = Tangerang, 1 = Pasaman Barat)
   let journeyProgress = 0;
-  const dwiTotalSteps = routeLen - 1 - midIndex; // langkah Dwi menuju tengah
-  const PROGRESS_STEP = 1 / Math.max(midIndex, dwiTotalSteps); // 1 langkah = 1/max step
+  const PROGRESS_STEP = 1 / Math.max(1, lastIndex);
 
   function setRendezvousVisible(show) {
     const box = document.getElementById('rendezvous-box');
@@ -248,17 +242,11 @@ export function initGlobalMap(containerId = 'global-map-bg') {
 
     if (journeyMode === 'approaching') {
       journeyProgress = Math.min(1, journeyProgress + PROGRESS_STEP);
-
-      // Map progress ke index masing-masing secara proporsional
-      rafiqIndex = Math.round(journeyProgress * midIndex);
-      dwiIndex = Math.round((routeLen - 1) - journeyProgress * dwiTotalSteps);
+      rafiqIndex = Math.round(journeyProgress * lastIndex);
 
       if (journeyProgress >= 1) {
-        rafiqIndex = midIndex;
-        dwiIndex = midIndex;
-
-        movingRafiqMarker.setLatLng(FALLBACK_ROAD_ROUTE[midIndex]);
-        movingDwiMarker.setLatLng(FALLBACK_ROAD_ROUTE[midIndex]);
+        rafiqIndex = lastIndex;
+        movingRafiqMarker.setLatLng(dwiCoords);
 
         journeyMode = 'meeting';
         setRendezvousVisible(true);
@@ -272,22 +260,15 @@ export function initGlobalMap(containerId = 'global-map-bg') {
         }, 3600);
       } else {
         const ptR = FALLBACK_ROAD_ROUTE[rafiqIndex];
-        const ptD = FALLBACK_ROAD_ROUTE[dwiIndex];
         if (ptR) movingRafiqMarker.setLatLng(ptR);
-        if (ptD) movingDwiMarker.setLatLng(ptD);
       }
     } else if (journeyMode === 'returning') {
       journeyProgress = Math.max(0, journeyProgress - PROGRESS_STEP);
-
-      rafiqIndex = Math.round(journeyProgress * midIndex);
-      dwiIndex = Math.round((routeLen - 1) - journeyProgress * dwiTotalSteps);
+      rafiqIndex = Math.round(journeyProgress * lastIndex);
 
       if (journeyProgress <= 0) {
         rafiqIndex = 0;
-        dwiIndex = routeLen - 1;
-
         movingRafiqMarker.setLatLng(FALLBACK_ROAD_ROUTE[0]);
-        movingDwiMarker.setLatLng(FALLBACK_ROAD_ROUTE[routeLen - 1]);
 
         journeyMode = 'paused';
         setTimeout(() => {
@@ -296,9 +277,7 @@ export function initGlobalMap(containerId = 'global-map-bg') {
         }, 1400);
       } else {
         const ptR = FALLBACK_ROAD_ROUTE[rafiqIndex];
-        const ptD = FALLBACK_ROAD_ROUTE[dwiIndex];
         if (ptR) movingRafiqMarker.setLatLng(ptR);
-        if (ptD) movingDwiMarker.setLatLng(ptD);
       }
     }
   }, 75);

@@ -1,5 +1,8 @@
 import { contactData } from '../data/contact.js';
 
+const TARGET_EMAIL = 'septiawanaja2004@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${TARGET_EMAIL}`;
+
 export function initContact(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -28,8 +31,8 @@ export function initContact(containerId) {
               <svg class="feedback-email-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               Kirim langsung lewat email
             </span>
-            <a href="mailto:rafiqseptiawan260904@gmail.com" class="feedback-email-address">
-              rafiqseptiawan260904@gmail.com
+            <a href="mailto:${TARGET_EMAIL}" class="feedback-email-address">
+              ${TARGET_EMAIL}
             </a>
           </div>
         </div>
@@ -42,24 +45,24 @@ export function initContact(containerId) {
           <form class="contact-form" id="contact-form">
             <div class="form-group">
               <label for="contact-name">Nama Kamu</label>
-              <input type="text" id="contact-name" class="form-control" placeholder="Tulis namamu di sini..." required />
+              <input type="text" id="contact-name" name="name" class="form-control" placeholder="Tulis namamu di sini..." required />
             </div>
 
             <div class="form-group">
               <label for="contact-email">Email</label>
-              <input type="email" id="contact-email" class="form-control" placeholder="nama@email.com" required />
+              <input type="email" id="contact-email" name="email" class="form-control" placeholder="nama@email.com" required />
             </div>
 
             <div class="form-group">
               <label for="contact-message">Pesan & Doa Manis</label>
-              <textarea id="contact-message" class="form-control" placeholder="Tulis ucapan atau doa baikmu buat Rafiq & Dwi..." required></textarea>
+              <textarea id="contact-message" name="message" class="form-control" placeholder="Tulis ucapan atau doa baikmu buat Rafiq & Dwi..." required></textarea>
             </div>
 
             <div class="form-feedback" id="form-feedback">
               ✓ Makasih banyak ya atas doa dan pesan manisnya! ❤️
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block contact-submit-btn">
+            <button type="submit" class="btn btn-primary btn-block contact-submit-btn" id="contact-submit-btn">
               <span>Kirim Pesan Hangat</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
             </button>
@@ -72,16 +75,76 @@ export function initContact(containerId) {
 
   const form = container.querySelector('#contact-form');
   const feedback = container.querySelector('#form-feedback');
+  const submitBtn = container.querySelector('#contact-submit-btn');
+  const nameInput = container.querySelector('#contact-name');
+  const emailInput = container.querySelector('#contact-email');
+  const messageInput = container.querySelector('#contact-message');
+
+  const showFeedback = (text, isError = false) => {
+    if (!feedback) return;
+    feedback.textContent = text;
+    feedback.style.display = 'block';
+    if (isError) {
+      feedback.style.background = 'rgba(239, 68, 68, 0.12)';
+      feedback.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+      feedback.style.color = '#f87171';
+    } else {
+      feedback.style.background = '';
+      feedback.style.borderColor = '';
+      feedback.style.color = '';
+    }
+  };
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (feedback) {
-        feedback.style.display = 'block';
+
+      const name = nameInput?.value.trim() || '';
+      const email = emailInput?.value.trim() || '';
+      const message = messageInput?.value.trim() || '';
+      if (!name || !email || !message) return;
+
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Mengirim pesan...</span>';
+      }
+
+      try {
+        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: `Pesan Hangat untuk Rafiq & Dwi dari ${name}`,
+            _replyto: email,
+            _template: 'table'
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || (data.success !== 'true' && data.success !== true)) {
+          throw new Error(data.message || 'Gagal mengirim pesan.');
+        }
+
+        showFeedback('✓ Makasih banyak ya atas doa dan pesan manisnya! Pesanmu sudah terkirim ke email kita. ❤️', false);
         form.reset();
         setTimeout(() => {
-          feedback.style.display = 'none';
-        }, 4000);
+          if (feedback) feedback.style.display = 'none';
+        }, 6000);
+      } catch (err) {
+        console.error('Contact form submit error:', err);
+        showFeedback('Maaf, pengiriman otomatis lagi terkendala. Silakan coba lagi atau klik email di samping ya.', true);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
       }
     });
   }
